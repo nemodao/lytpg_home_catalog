@@ -1,0 +1,7 @@
+# Chỉ đưa trang đã dựng + brief .md/.zip lên repo public; mã nguồn dựng trang (.py, CANVAS_RULES.md, QA_criteria_table.md, __pycache__) giữ ở máy
+*
+!index.html
+!.gitignore
+!md/
+!md/*.md
+!md/*.zip
