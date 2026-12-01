@@ -80,7 +80,7 @@ This is the candidate list we pick P1 / P2 / P3 from, sorted cheapest → most e
 ```sql
 -- Query 3: the home-eligible gift pool of the client's group, price-ascending. Used by every tier
 SELECT c.id, c.point_price, c.gift_name, c.gift_description,
-       c.gift_image_file_code, c.gift_category, c.badge, c.show_on_dashboard,
+       c.gift_image_url, c.gift_category, c.badge, c.show_on_dashboard,
        b.tz_minutes                                    -- program timezone for the countdown
 FROM promo_client_group AS a
   INNER JOIN point_program       AS b ON b.id = a.promo_config_id
@@ -470,7 +470,7 @@ Build `rewards[]` in that order; each item carries `section` (`p1/p2/p3`); P1 it
 {
   "success": true, "code": 200, "message": "",
   "result": { "rewards": [
-    { "id": 32, "name": "...", "points": 900, "imageFileCode": "gift/..png",
+    { "id": 32, "name": "...", "points": 900, "image": "https://.../..png",
       "category": "...", "badge": "hot", "showOnHome": true, "section": "p1",
       "discountPct": 15, "originalPoints": 1059, "discountExpiration": "2027-01-08T16:59:59Z" },
     { "id": 35, "...": "...", "section": "p2" },
@@ -479,7 +479,7 @@ Build `rewards[]` in that order; each item carries `section` (`p1/p2/p3`); P1 it
 }
 • points = real TADA price (point_price). originalPoints = stored fakeOriginalPrice.
 • discountPct / originalPoints / discountExpiration: P1 only; discountExpiration identical on all P1 (one countdown).
-• imageFileCode = gift_image_file_code (file code). Backend does NOT send coins_short / lots / progress (FE owns them).
+• image = gift_image_url (full URL; reuse today's /catalog item DTO AppCatalogItemDto — no imageFileCode). Backend does NOT send coins_short / lots / progress (FE owns them).
 ```
 
 *(this path ends here)*

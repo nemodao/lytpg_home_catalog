@@ -410,7 +410,7 @@ gifts they can reach soon. The line to the right of each region marks P1 / P2 / 
   <span class="sk">AND</span> g.create_date &gt;= <span class="sv">{{now}}</span> - <span class="sk">INTERVAL</span> <span class="sn">15</span> <span class="sk">DAY</span>       <span class="sc">-- rolling 15 days, lower bound included</span>
   <span class="sk">AND</span> g.create_date &lt;  <span class="sv">{{now}}</span>                         <span class="sc">-- upper bound excluded</span></pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:4"><div class="cv-bslot"><div class="cv-badge">4</div></div><div class="cv-body cv-sel"><div class="cv-title"><span class="cv-q">Query 3</span> → <span class="cv-v">{{pool}}</span> — every gift this user is allowed to see (their group's active, on-dashboard gifts).<br>This is the candidate list we pick P1 / P2 / P3 from, sorted cheapest → most expensive.</div><pre class="sql"><span class="sc">-- Query 3: the home-eligible gift pool of the client's group, price-ascending. Used by every tier</span>
 <span class="sk">SELECT</span> c.id, c.point_price, c.gift_name, c.gift_description,
-       c.gift_image_file_code, c.gift_category, c.badge, c.show_on_dashboard,
+       c.gift_image_url, c.gift_category, c.badge, c.show_on_dashboard,
        b.tz_minutes                                    <span class="sc">-- program timezone for the countdown</span>
 <span class="sk">FROM</span> promo_client_group <span class="sk">AS</span> a
   <span class="sk">INNER</span> <span class="sk">JOIN</span> point_program       <span class="sk">AS</span> b <span class="sk">ON</span> b.id = a.promo_config_id
@@ -590,7 +590,7 @@ Example — keep a row only if it exists in BOTH tables and the price matches:
 <span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">ASC</span> <span class="sk">LIMIT</span> <span class="sn">4</span>;</pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step end hasbody" data-step="f-cat:14"><div class="cv-bslot"><div class="cv-badge">14</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>Return the gifts grouped P1 → P2 → P3.</b><br>Build <code class="cv-key">rewards[]</code> in that order; each item carries <code class="cv-key">section</code> (<code>p1/p2/p3</code>); P1 items add <code class="cv-key">discountPct</code>, <code class="cv-key">originalPoints</code>, <code class="cv-key">discountExpiration</code>.</div><div class="cv-ins"><div class="cv-ihead">Response — shape stays { rewards: [...] }; P1 items add FOMO fields</div><div class="cv-irow multi">{
   "success": true, "code": 200, "message": "",
   "result": { "rewards": [
-    { "id": 32, "name": "...", "points": 900, "imageFileCode": "gift/..png",
+    { "id": 32, "name": "...", "points": 900, "image": "https://.../..png",
       "category": "...", "badge": "hot", "showOnHome": true, "section": "p1",
       "discountPct": 15, "originalPoints": 1059, "discountExpiration": "2027-01-08T16:59:59Z" },
     { "id": 35, "...": "...", "section": "p2" },
@@ -599,7 +599,7 @@ Example — keep a row only if it exists in BOTH tables and the price matches:
 }
 • points = real TADA price (point_price). originalPoints = stored fakeOriginalPrice.
 • discountPct / originalPoints / discountExpiration: P1 only; discountExpiration identical on all P1 (one countdown).
-• imageFileCode = gift_image_file_code (file code). Backend does NOT send coins_short / lots / progress (FE owns them).</div></div></div></div></div></div></div></div></div>
+• image = gift_image_url (full URL; reuse today's /catalog item DTO AppCatalogItemDto — no imageFileCode). Backend does NOT send coins_short / lots / progress (FE owns them).</div></div></div></div></div></div></div></div></div>
   <div class="cv-ai"><button type="button" class="cv-aibtn">✦ AI Support Document</button><div class="cv-aipanel"><div class="cv-aitop"><a class="cv-aiall" href="md/home-catalog-brief-md.zip" download>⬇ Download all (.zip)</a><button type="button" class="cv-aiguidebtn">Developer Guide</button></div><div class="cv-ainote">Downloads work on the published page (GitHub Pages / local server), not inside this preview.</div><div class="cv-aiguide" hidden>
 <p class="cv-aih">Developer Guide: building a Story with an AI assistant</p>
 <p><b>1. What to download</b></p>
