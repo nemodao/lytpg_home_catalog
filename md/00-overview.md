@@ -48,8 +48,11 @@ the discount.
   and reappears when that reverts. If all P1 cards drop, the row is refreshed (overwritten) in place.
 - **Exit gates (checked on Home open):** countdown passed (`discount_expiration <= now`), or live balance fell to `<= exit_coin`
   (only when `coin_balance > 0`).
-- **Guests & empty rewards:** a guest still gets a full P1/P2/P3 list — it is computed in memory and only never stored. A client
-  with no resolvable group falls back to the `direct_client` group. Rewards are empty only when the resolved pool has no home-eligible gift.
+- **Guests:** a guest (`clientId` <= 0) must send a `clientGroup` in the request — the FE decides which catalog a guest sees; the
+  backend injects **no** default. A guest's discount is computed in memory (never stored). With a resolvable group a guest gets the
+  same P1/P2/P3 as a logged-in client of that group.
+- **Empty rewards:** no group resolves (a guest sent none, or the group has no enabled program), or the resolved pool has no
+  home-eligible gift → `rewards` is empty (not an error).
 
 ## 5. Out of scope for the backend
 - Front-end: lots / tier / "Earn N more" / progress bar / Redeem-flip (computed by the FE from its own balance source).
