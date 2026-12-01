@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HSB Loyalty – Home Catalog 规格</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #f8f9fa; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.55; color: #202124; background: #f8f9fa; }
+.page { max-width: 1080px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 32px 48px 80px; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0; }
+h1 { font-size: 26px; font-weight: 400; margin: 0 0 4px; }
+.sub { color: #5f6368; margin: 0 0 20px; }
+h2 { font-size: 20px; font-weight: 400; margin: 28px 0 10px; }
+h3 { font-size: 16px; font-weight: 700; margin: 28px 0 8px; }
+h4 { font-size: 14px; font-weight: 700; margin: 22px 0 6px; }
+p, ul, ol { margin: 0 0 10px; }
+ul, ol { padding-left: 22px; }
+a.ref { color: #1155cc; text-decoration: none; }
+a.ref:hover { text-decoration: underline; }
+code, pre { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 12.5px; }
+code { background: #f1f4f8; color: #24292f; padding: 1px 5px; border: 1px solid #d8dee6; border-radius: 3px; }
+pre { background: #f6f8fa; color: #24292f; border: 1px solid #d0d7de; border-left: 4px solid #8fa8c4; border-radius: 4px; padding: 10px 14px; line-height: 1.6; overflow-x: auto; margin: 0 0 10px; }
+.note { color: #5f6368; }
+
+.langbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: -12px 0 8px; color: #5f6368; font-size: 13px; }
+.langbar select { font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid #5f6368; border-radius: 4px; background: #fff; color: #202124; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid #dadce0; margin: 0 0 8px; overflow-x: auto; position: sticky; top: 0; background: #fff; z-index: 2; }
+.tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; cursor: pointer; color: #5f6368; white-space: nowrap; }
+.tabs button:hover { color: #202124; }
+.tabs button[aria-selected="true"] { color: #202124; font-weight: 700; border-bottom-color: #202124; }
+.panel { display: none; }
+.panel.on { display: block; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 12px; table-layout: fixed; }
+th, td { border: 1px solid #dadce0; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #f1f3f4; font-weight: 700; }
+td.c, th.c { font-weight: 700; }
+.scroll > table { min-width: 860px; }
+tr.ev td { background: #3c4043; color: #fff; border-color: #3c4043; padding: 9px 10px; }
+tr.ev .evname { color: #fff; font-size: 15px; background: none; border: 0; }
+tr.ev .evmeta { color: #dadce0; margin-left: 12px; }
+.evblock { margin: 0 0 28px; }
+.evblock table { margin: 0; }
+tr.evd td { background: #fafafa; }
+dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; align-items: start; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+ul.rules { margin: 0; padding-left: 18px; }
+ul.rules li { margin-bottom: 4px; }
+ol.conds { margin: 4px 0 10px; padding-left: 22px; }
+ol.conds li { margin-bottom: 5px; }
+
+.flowv { position: relative; margin: 4px 0 10px; padding-left: 32px; }
+.flowv .fstage { position: relative; }
+.flowv .fstage::before { content: ""; position: absolute; left: -28px; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid #3c4043; box-sizing: border-box; }
+.flowv .fstage::after { content: ""; position: absolute; left: -22px; top: 24px; bottom: -6px; width: 2px; background: #5f6368; }
+.flowv .fstage:last-child::after { display: none; }
+.fstage { border: 1px solid #5f6368; display: grid; grid-template-columns: 250px 1fr; }
+.fhead { padding: 10px 12px; background: #f8f9fa; border-right: 1px solid #dadce0; }
+.ft { font-weight: 700; margin-bottom: 4px; }
+.fd { color: #3c4043; margin-bottom: 4px; }
+table.fmsg { margin: 0; border: 0; }
+table.fmsg td, table.fmsg th { border-width: 0 0 1px 0; }
+table.fmsg tr:last-child td { border-bottom: 0; }
+table.fmsg td.c, table.fmsg th.c { width: 54px; font-weight: 700; }
+.fbody { min-width: 0; }
+.fspec { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; padding: 8px 12px; border-bottom: 1px solid #dadce0; background: #fcfcfc; }
+.fnote { grid-column: 1 / -1; border-top: 1px solid #5f6368; padding: 10px 12px; background: #fffdf5; }
+.pending { background: #fff2cc; border: 1px solid #e0c060; padding: 0 5px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.down { margin: 0 0 10px -32px; width: 22px; text-align: center; color: #3c4043; font-size: 11px; line-height: 12px; padding: 5px 0 0; position: relative; }
+
+@media (max-width: 720px) {
+  .page { padding: 20px 16px 60px; border: 0; }
+  dl { grid-template-columns: 1fr; }
+  .fstage { grid-template-columns: 1fr; }
+  .fhead { border-right: 0; border-bottom: 1px solid #dadce0; }
+}
+@media print {
+  .tabs { display: none; }
+  .panel { display: block !important; }
+  .page { border: 0; max-width: none; }
+}
+/* Review highlight: yellow = previous round, purple = current round (off when REVIEW=False) */
+.upd { background: #fff6b0; }
+.upd td, .upd th, .upd dt, .upd dd, .upd li { background: #fff6b0; }
+.upd2 { background: #e7d9ff; }
+.upd2 td, .upd2 th, .upd2 dt, .upd2 dd, .upd2 li { background: #e7d9ff; }
+.updbanner { background: #fff6b0; border: 1px solid #e0c060; padding: 6px 10px; margin: 0 0 12px; font-weight: 700; }
+
+/* API index + Spec popup */
+table.apiidx td { vertical-align: middle; }
+.specbtn { font: inherit; font-size: 13px; background: #f1f3f4; border: 1px solid #dadce0; border-radius: 4px; padding: 4px 10px; cursor: pointer; color: #1155cc; white-space: nowrap; }
+.specbtn:hover { background: #e8eaed; }
+.specbtn.mini { font-size: 12px; padding: 2px 8px; }
+.modal { position: fixed; inset: 0; background: rgba(32,33,36,0.5); display: flex; align-items: center; justify-content: center; padding: 0; z-index: 10; }
+.modal[hidden] { display: none; }
+.modal-box { background: #fff; width: 80vw; height: 80vh; border: 1px solid #dadce0; border-radius: 8px; display: flex; flex-direction: column; }
+.modal-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #dadce0; background: #fff; }
+.modal-top span { font-family: Menlo, Consolas, monospace; font-weight: 700; }
+.modal-top button { font: inherit; font-size: 22px; line-height: 1; background: none; border: 1px solid #dadce0; border-radius: 4px; cursor: pointer; color: #202124; padding: 2px 12px; }
+.modal-top button:hover { background: #f1f3f4; }
+.modal-body { flex: 1; overflow-y: auto; padding: 16px 22px 28px; }
+.specsec { margin: 0 0 16px; }
+.specsec h4 { margin: 0 0 6px; }
+.specmeta { color: #5f6368; margin: 0 0 10px; }
+
+.rvnew { background: #e7d9ff; }
+details { margin: 0 0 12px; } summary { cursor: pointer; color: #1155cc; margin: 0 0 6px; }
+.todo { color: #5f6368; border: 1px dashed #bdc1c6; padding: 14px; background: #fafafa; }
+
+pre.sql { background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #388bfd;
+          border-radius: 6px; padding: 14px 16px; line-height: 1.6; font-size: 12.5px; overflow-x: auto; }
+pre.sql .sk { color: #ff7b72; font-weight: 700; }
+pre.sql .sf { color: #d2a8ff; }
+pre.sql .sy { color: #79c0ff; }
+pre.sql .ss { color: #a5d6ff; }
+pre.sql .sn { color: #79c0ff; }
+pre.sql .sp { color: #ffa657; font-weight: 700; }
+pre.sql .si { color: #7ee787; }
+pre.sql .sr { color: #ffa657; font-weight: 700; }
+pre.sql .sv { color: #3fb950; font-weight: 700; }
+pre.sql .sc { color: #8b949e; font-style: italic; }
+pre.sql .sm { color: #f2f23c; font-weight: 700; }
+
+.page:has(#canvas.on) { max-width: none; padding-bottom: 0; }
+#canvas.on { margin: 0 -48px; }
+.cv-view { --cy: #22d3ee; --cyd: #6ef0fb; color-scheme: dark; position: relative; overflow: hidden; height: 600px; background-color: #262626; cursor: grab;
+  border-top: 1px solid #dadce0; outline: none; touch-action: none; }
+.cv-view.panning, .cv-view.space { cursor: grabbing; user-select: none; }
+.cv-view.space .cv-sel { cursor: grabbing; }
+.cv-world { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; display: flex; flex-direction: column; gap: 160px; align-items: flex-start; }
+.cv-frame { flex: none; width: max-content; position: relative; background: #121212; border: 0; border-radius: 6px; padding: 48px 64px 72px 0; min-width: 2100px; }
+.cv-edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.cv-fhead { display: flex; align-items: center; gap: 36px; margin: 0 0 72px 64px; cursor: text; }
+.cv-flabel { white-space: nowrap; background: #6ef0fb; color: #111; font-weight: 700; font-size: 26px; padding: 10px 34px; border-radius: 22px; }
+.cv-ftitle { white-space: nowrap; color: var(--cy); font-size: 34px; font-weight: 600; }
+.cv-fname { color: #f2f23c; }
+.cv-body code.cv-key, .cv-ins code.cv-key { background: #12383d; color: #6ef0fb; border: 1px solid #1f5c63; font-weight: 600; }
+.cv-body code.cv-err, .cv-ins code.cv-err { background: #3a2208; color: #fb923c; border: 1px solid #7c3f12; font-weight: 600; }
+.cv-desc { color: #94a3ad; font-weight: 400; }
+.cv-desc code { font-weight: 400; }
+.cv-crit { padding: 3px 0 0 28px; }
+.cv-irow:has(.cv-crit) { margin-bottom: 12px; }
+.cv-i0 { color: #fff; font-size: 17px; }
+.cv-row { display: flex; align-items: flex-start; margin: 0 0 104px; }
+.cv-row.fork { padding-top: 48px; margin-bottom: 152px; }   /* rẽ nhánh / gộp nhánh: thêm khoảng trống trên và dưới */
+.cv-row:last-child { margin-bottom: 0; }
+.cv-note { flex: none; width: 300px; padding: 4px 22px 0 0; text-align: right; color: var(--cyd); font-size: 13.5px; font-weight: 600; line-height: 1.45; cursor: text; }
+.cv-lane { flex: none; }
+.cv-lane.half { width: 560px; }
+.cv-step { display: flex; align-items: flex-start; gap: 16px; max-width: 1100px; }
+.cv-badge { flex: none; min-width: 38px; height: 38px; padding: 0 4px; border: 3px solid var(--cy); border-radius: 9px; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #111; position: relative; z-index: 1; }
+.cv-body { padding-top: 6px; cursor: text; }
+.cv-title { color: var(--cyd); font-weight: 700; font-size: 15px; line-height: 1.45; max-width: 560px; }
+.cv-lane:not(.half) .cv-title { max-width: 900px; }
+.cv-title code { font-weight: 600; font-size: 13px; color: #fff; background: #2b2b2b; border-color: #444; }
+.cv-tb { color: #f2f23c; }
+.cv-q { color: #b794f6; }
+.cv-v { color: #4ade80; font-family: Menlo, Consolas, monospace; font-size: 13.5px; }
+.cv-card { display: flex; gap: 56px; min-width: 2100px; width: max-content; background: #121212; border: 0; border-radius: 0; padding: 46px 46px; }
+.cv-cleft { flex: none; width: 660px; cursor: text; }
+.cv-spill { display: inline-block; width: 324px; background: #6ef0fb; color: #111; font-weight: 700; font-size: 22px; text-align: center; padding: 18px 0; border-radius: 8px; }
+.cv-ctitle { color: #fff; font-size: 36px; margin: 26px 0 8px; }
+.cv-cname { color: #f2f23c; font-size: 40px; overflow-wrap: anywhere; line-height: 1.3; }
+.cv-md { display: inline-block; margin-top: 18px; padding: 10px 18px; border: 1px solid #6ef0fb; border-radius: 8px; color: #6ef0fb; font-size: 22px; text-decoration: none; }
+.cv-md:hover { background: #6ef0fb; color: #111; }
+.cv-ai { position: absolute; left: 12px; top: 12px; z-index: 6; max-width: 460px; background: #1f1f1f; color: #e5e5e5; border: 1px solid #3a3a3a; border-radius: 6px; padding: 4px; font-size: 12.5px; cursor: default; }
+.cv-ai .cv-aibtn, .cv-ai .cv-aiguidebtn { font: inherit; background: none; border: 0; border-radius: 4px; padding: 4px 8px; cursor: pointer; color: #e5e5e5; }
+.cv-ai .cv-aibtn:hover, .cv-ai .cv-aiguidebtn:hover { background: #333; }
+.cv-aipanel { display: none; margin-top: 4px; max-height: calc(100vh - 260px); overflow: auto; }
+.cv-ai.open .cv-aipanel { display: block; }
+.cv-ainote { padding: 6px 10px; color: #a3a3a3; font-size: 11.5px; border-bottom: 1px solid #3a3a3a; }
+.cv-aitop { display: flex; gap: 6px; padding: 6px 4px; border-bottom: 1px solid #3a3a3a; }
+.cv-aiall { flex: 1; text-align: center; padding: 6px 8px; border-radius: 4px; background: #6ef0fb; color: #111; font-weight: 700; text-decoration: none; }
+.cv-aiall:hover { background: #a5f6fc; }
+.cv-ai .cv-aiguidebtn { border: 1px solid #6ef0fb; color: #6ef0fb; }
+.cv-ai.guide .cv-aiguidebtn { background: #6ef0fb; color: #111; }
+.cv-aiguide { padding: 8px 10px; border-bottom: 1px solid #3a3a3a; line-height: 1.5; }
+.cv-aiguide p { margin: 6px 0 2px; } .cv-aiguide ul, .cv-aiguide ol { margin: 2px 0 6px; padding-left: 18px; }
+.cv-aiguide code { background: #2b2b2b; padding: 0 4px; border-radius: 3px; color: #f2f23c; }
+.cv-aih { font-weight: 700; color: #6ef0fb; }
+.cv-ailist { display: flex; flex-direction: column; padding: 4px 0; }
+.cv-airow { display: flex; flex-direction: column; padding: 5px 8px; border-radius: 4px; text-decoration: none; color: #e5e5e5; }
+.cv-airow:hover { background: #333; }
+.cv-ain { color: #6ef0fb; } .cv-aid { color: #a3a3a3; font-size: 11.5px; }
+.cv-cright { flex: 1; background: #1f1f1f; padding: 38px 56px; min-height: 258px; cursor: text; }
+.cv-task { display: flex; gap: 32px; align-items: flex-start; margin: 0 0 26px; }
+.cv-task:last-child { margin-bottom: 0; }
+.cv-tpill { flex: none; min-width: 80px; text-align: center; background: #6ef0fb; color: #111; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 7px; }
+.cv-task ul { margin: 6px 0 0; padding-left: 14px; color: #6ef0fb; font-size: 15px; }
+.cv-task li { margin: 0 0 12px; }
+.cv-task li b { color: #fff; font-weight: 400; }
+.cv-task li code { background: #2b2b2b; color: #fff; border-color: #444; }
+.cv-task a.ref { color: #fff; text-decoration: underline; }
+.cv-flowcard .cv-flowpanel { flex: none; width: max-content; min-width: 1290px; padding: 56px 72px 80px 0; }
+.cv-panels { display: flex; gap: 56px; align-items: flex-start; }
+.cv-scope { position: relative; }
+.cv-row.split .cv-lane > .cv-row:last-child { margin-bottom: 0; }
+.cv-flowcard .cv-fhead { margin: 0 0 80px 72px; gap: 32px; }
+.cv-tpill.big { font-size: 15px; padding: 12px 30px; border-radius: 10px; }
+.cv-flowcard .cv-ftitle { font-size: 22px; font-weight: 500; }
+.cv-flowcard .cv-note { width: 340px; padding-right: 140px; }   /* chừa chỗ cho đường vòng lặp nét đứt */
+.cv-step.hasbody { max-width: none; }
+.cv-bslot { flex: none; width: 64px; display: flex; justify-content: center; }
+.cv-body pre.sql { margin: 18px 0 0; font-size: 13px; line-height: 1.6; background: #0d1117; border-left: 1px solid #30363d; width: max-content; min-width: 900px; max-width: none; overflow: visible; }
+.cv-body pre.sql { position: relative; }
+.cv-qbtn { position: absolute; right: 14px; width: 22px; height: 22px; margin-top: -1px; border-radius: 50%; border: 1.5px solid #22d3ee;
+  background: #0d1117; color: #22d3ee; font: 700 13px/1 Arial, sans-serif; cursor: pointer; padding: 0; user-select: none; }
+.cv-qbtn:hover, .cv-qbtn.on { background: #22d3ee; color: #111; }
+.tl-pop { position: fixed; z-index: 50; background: #121212; border: 1px solid #3a3a3a; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.55); padding: 10px 14px 14px; }
+.tl-pop[hidden] { display: none; }
+.tl-pophead { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; }
+.tl-poptitle { color: #22d3ee; font: 700 14px Arial, sans-serif; }
+.tl-popx { display: none; background: none; border: 0; color: #e5e7eb; font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.tl-pop.pinned .tl-popx { display: block; }
+.tl-pop svg { display: block; width: 100%; height: auto; }
+.cv-ins { margin: 18px 0 0; background: #0b2a2e; border: 1px solid #1f5c63; border-radius: 10px; padding: 16px 20px; width: max-content; min-width: 620px;
+  font-size: 14px; line-height: 1.5; color: #e5e7eb; }
+.cv-ihead { color: #6ef0fb; margin: 0 0 12px; }
+.cv-irow { margin: 0 0 9px; }
+.cv-irow.multi { font-family: Menlo, Consolas, monospace; font-size: 12.5px; white-space: pre; }
+.cv-icol { color: #6ef0fb; }
+.cv-ilab { color: #9ca3af; }
+.cv-cmt { color: #8b949e; font-style: italic; }
+.cv-ins .cv-q { color: #b794f6; }
+.cv-ins .cv-tb { color: #f2f23c; }
+.cv-ins .cv-v { font-size: 13px; }
+.cv-warn { margin: 18px 0 0; background: #3a2a05; border: 1px solid #7a5a12; border-radius: 10px; padding: 12px 18px; color: #f5c451;
+  font-weight: 600; font-size: 13.5px; width: max-content; max-width: 1100px; line-height: 1.55; }
+.cv-warn .cv-wtitle { margin: 0 0 6px; }
+.cv-warn code { background: #4a3608; color: #ffe08a; border-color: #7a5a12; }
+.cv-nav { position: absolute; right: 12px; top: 12px; background: #1f1f1f; color: #e5e5e5; border: 1px solid #3a3a3a; border-radius: 6px; padding: 4px; z-index: 5; font-size: 12.5px; cursor: default; }
+.cv-nav .cv-navlist { display: none; flex-direction: column; gap: 2px; margin-top: 4px; }
+.cv-nav.open .cv-navlist { display: flex; }
+.cv-nav button, .cv-zoom button { font: inherit; background: none; border: 0; border-radius: 4px; padding: 4px 8px; cursor: pointer; color: #e5e5e5; text-align: left; }
+.cv-nav button:hover, .cv-zoom button:hover { background: #333; }
+.cv-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 2px; background: #1f1f1f; border: 1px solid #3a3a3a;
+  border-radius: 6px; padding: 4px; z-index: 5; font-size: 13px; cursor: default; }
+.cv-zoom .cv-pct { min-width: 56px; text-align: center; }
+.cv-help { position: absolute; left: 12px; bottom: 12px; font-size: 12px; color: #a3a3a3; background: #1f1f1f;
+  border: 1px solid #3a3a3a; border-radius: 4px; padding: 3px 8px; z-index: 5; cursor: default; }
+
+/* ---- mock app screen (step 0) ---- */
+.ph-stage { margin: 20px 0 4px; }
+.ph-cap { color: #9aa3ad; font-size: 12.5px; margin: 0 0 14px; max-width: 560px; line-height: 1.55; }
+.ph-cap b { color: #cdd6e6; }
+.ph { width: 300px; border-radius: 42px; background: #0f0f0f; padding: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.55); zoom: .5; }
+.ph-scr { background: #f4f5f8; border-radius: 32px; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #15171c; }
+.ph-sb { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px 4px; font-size: 12px; font-weight: 800; }
+.ph-sb .dots { letter-spacing: 1px; }
+.ph-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 10px; }
+.ph-ttl { font-size: 20px; font-weight: 800; }
+.ph-coin { display: inline-flex; align-items: center; gap: 5px; background: #e9edff; color: #2f5bff; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 20px; }
+.ph-coin i { width: 13px; height: 13px; border-radius: 50%; background: #2f5bff; display: inline-block; }
+.ph-body { padding: 0 14px 12px; }
+.ph-sh { display: flex; align-items: center; justify-content: space-between; margin: 14px 2px 9px; }
+.ph-sh b { font-size: 14px; font-weight: 800; }
+.ph-sh span { font-size: 11px; color: #8a8f98; }
+.ph-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ph-fomo { background: #fff; border: 1px solid #ececf0; border-radius: 14px; padding: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.ph-im { background: #eceef4; border-radius: 10px; height: 62px; display: flex; align-items: center; justify-content: center; color: #b4b8c2; font-size: 10px; position: relative; }
+.ph-off { position: absolute; top: 5px; left: 5px; background: #ff3b5c; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 5px; }
+.ph-nm { font-size: 11.5px; font-weight: 700; margin: 7px 0 3px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-prc { display: flex; align-items: baseline; gap: 5px; }
+.ph-old { color: #aeb2bb; text-decoration: line-through; font-size: 10px; }
+.ph-new { color: #15171c; font-weight: 800; font-size: 13px; }
+.ph-cd { margin-top: 6px; background: #fff3e0; color: #b26a00; font-size: 9.5px; font-weight: 800; text-align: center; border-radius: 6px; padding: 3px 0; }
+.ph-earn { margin-top: 5px; background: #2f5bff; color: #fff; font-size: 10px; font-weight: 700; text-align: center; border-radius: 9px; padding: 6px 0; }
+.ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ph-card { background: #fff; border: 1px solid #ececf0; border-radius: 14px; padding: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.ph-card .ph-im { height: 74px; }
+.ph-pts { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12.5px; margin-top: 5px; }
+.ph-pts i { width: 12px; height: 12px; border-radius: 50%; background: #2f5bff; display: inline-block; }
+.ph-tab { display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #ececf0; padding: 10px 0 13px; }
+.ph-tab div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: #9aa0a6; }
+.ph-tab b { color: #2f5bff; }
+.ph-tab s { width: 18px; height: 18px; border-radius: 6px; background: #e4e8f2; display: block; }
+.ph-tab b s { background: #2f5bff; }
+/* region outlines inside the screen + right-side annotations */
+.spec { display: flex; gap: 30px; align-items: stretch; margin: 20px 0 4px; }
+.ph-tier { border: 1.5px dashed var(--c); border-radius: 12px; padding: 11px 8px 8px; margin: 8px 0 0; position: relative; }
+.ph-tier.p1 { --c: #0bb7c9; } .ph-tier.p2 { --c: #15a855; } .ph-tier.p3 { --c: #8b5cf6; }
+.ph-tag { position: absolute; top: -10px; right: 10px; background: var(--c); color: #fff; font: 800 10px system-ui, sans-serif; padding: 2px 8px; border-radius: 5px; z-index: 2; }
+.spec-notes { display: flex; flex-direction: column; justify-content: space-around; gap: 16px; max-width: 380px; padding: 56px 0 24px; }
+.nt { border-left: 4px solid var(--c); background: #161616; border-radius: 0 10px 10px 0; padding: 11px 15px; position: relative; }
+.nt.p1 { --c: #22d3ee; } .nt.p2 { --c: #4ade80; } .nt.p3 { --c: #b794f6; }
+.nt::before { content: "←"; position: absolute; left: -24px; top: 11px; color: var(--c); font: 800 17px system-ui, sans-serif; }
+.nt-h { color: var(--c); font: 800 13.5px system-ui, sans-serif; margin: 0 0 5px; }
+.nt-b { color: #9aa3ad; font-size: 12px; line-height: 1.55; }
+.nt-b b { color: #cdd6e6; }
+.nt-b code { background: #2b2b2b; color: #f2f23c; padding: 0 4px; border-radius: 3px; font-size: 11px; }
+/* ---- external region leaders beside the phone ---- */
+.spec { display: flex; gap: 8px; align-items: stretch; }
+.leadcol { position: relative; width: 460px; flex: none; align-self: stretch; }
+.lead { position: absolute; left: 0; }
+.lead::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.5px; background: var(--c); border-radius: 2px; }
+.lead::after { content: ""; position: absolute; left: 0; top: 50%; width: 70px; border-top: 2px solid var(--c); }
+.lead.p1 { --c: #22d3ee; top: 10%; height: 25%; } .lead.p2 { --c: #4ade80; top: 38%; height: 35%; } .lead.p3 { --c: #b794f6; top: 73%; height: 23%; }
+.lx { position: absolute; left: 82px; top: 50%; transform: translateY(-50%); width: 360px; max-width: 360px; }
+.lx b { color: var(--c); font: 700 12px system-ui, sans-serif; }
+.lx div { color: #8b929c; font-size: 10px; font-weight: 400; line-height: 1.5; margin-top: 4px; }
+.lx code { background: #2b2b2b; color: #f2f23c; padding: 0 3px; border-radius: 3px; font-size: 9.5px; }
+
+.page:has(#timeline.on) { max-width: none; }
+.tl-box { background: #121212; border-radius: 6px; padding: 28px 24px 20px; overflow-x: auto; color: #e5e7eb; }
+.tl-head { margin: 0 0 18px; }
+.tl-rule { font-size: 17px; color: #e5e7eb; margin: 0 0 8px; }
+.tl-k { color: #22d3ee; font-weight: 700; margin-right: 8px; }
+.tl-sub { color: #9ca3af; font-size: 13px; margin: 0 0 4px; }
+.tl-box code { background: #2b2b2b; color: #fff; border-color: #444; }
+.tl-svg { display: block; max-width: none; }
+
+.mddoc { max-width: 980px; }
+.mddoc h2 { font-size: 22px; font-weight: 400; margin: 8px 0 12px; }
+.mddoc h3 { font-size: 17px; font-weight: 700; margin: 26px 0 8px; }
+.mddoc h4 { font-size: 14px; font-weight: 700; margin: 20px 0 6px; }
+.mddoc p { margin: 0 0 10px; }
+.mddoc ul, .mddoc ol { margin: 0 0 12px; padding-left: 22px; }
+.mddoc li { margin-bottom: 5px; }
+.mddoc li > ul { margin: 5px 0 0; }
+.mddoc table { table-layout: auto; }
+.mddoc td, .mddoc th { vertical-align: top; }
+.mddoc pre.sql { margin: 0 0 14px; }
+
+.ov-note { border: 1px solid #dadce0; border-left: 4px solid #1a73e8; background: #f8fbff; border-radius: 8px; padding: 4px 16px; margin: 8px 0 18px; }
+.ov-note p { margin: 10px 0; }
+#overview h2 { font-size: 22px; font-weight: 400; margin: 8px 0 12px; }
+#overview h3 { font-size: 17px; font-weight: 700; margin: 26px 0 8px; }
+#overview p { max-width: 980px; margin: 0 0 10px; }
+#overview ul { max-width: 980px; }
+.ov-mock { background: #262626; border-radius: 10px; padding: 18px 24px 8px; margin: 10px 0 20px; overflow-x: auto; }
+.ov-mock .ph-stage { margin: 0; }
+
+.sub { color: #5f6368; margin: 0 0 12px; }
+.sub code { background: #f1f3f4; padding: 0 4px; border-radius: 3px; }
+.langbar { display: flex; gap: 8px; justify-content: flex-end; margin: 0 0 6px; }
+.langbar a { font-size: 13px; color: #5f6368; text-decoration: none; padding: 2px 8px; border: 1px solid #dadce0; border-radius: 6px; }
+.langbar a.on { color: #fff; background: #1a73e8; border-color: #1a73e8; }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="langbar"><a href="index.html">EN</a> <a href="index.zh.html" class="on">中文</a></nav>
+  <h1>HSB Loyalty – 首页个性化商品目录</h1>
+  <p class="sub"><code>POST /app/point/catalog_strategic</code>的引擎逻辑（新接口；<code>/app/point/catalog</code>对合作伙伴仍保持扁平结构）。更新于：2026-12-01。</p>
+  <nav class="tabs" role="tablist"><button type="button" role="tab" data-tab="overview" aria-selected="true">1. 概述</button><button type="button" role="tab" data-tab="data" aria-selected="false">2. 数据模型</button><button type="button" role="tab" data-tab="canvas" aria-selected="false">3. 逻辑（Canvas）</button></nav>
+  <section class="panel on" id="overview" role="tabpanel">
+<h2>1. 概述</h2>
+<p><b>首页个性化商品目录</b>是一个新接口 <code>POST /app/point/catalog_strategic</code>，它返回 Loyalty app 首页的礼品列表，并已按<b>三档——P1、P2、P3</b>分组，根据客户的 Coin 余额和交易节奏进行个性化。现有的扁平 <code>/app/point/catalog</code>对合作伙伴保持不变。Coin、礼品和 TADA 兑换与现在完全一致；本接口只是重新组织<b>首页展示的内容及其顺序</b>。</p>
+
+<h3>首页应有的样子</h3>
+<p>这是目标首页界面。礼品按<b>三个个性化档位展示，依据客户的 Coin 余额排序</b>：<b>P1</b> = 客户仅差一点就能兑换的礼品，以紧迫的"折扣"形式展示（划线虚高原价 + 一个共享倒计时），以促使他们赚取所缺的那一点；<b>P2</b> = 更贵的礼品，供其冲击更高目标；<b>P3</b> = 更便宜、很快可兑换的礼品。每个区域右侧的竖线标记 P1 / P2 / P3。</p>
+<div class="ov-mock"><div class="ph-stage"><div class="ph-cap">个性化首页在 app 中的样子（数字为示意；该客户的 Coin 余额 = 800）。每个区域右侧的竖线标记 P1 / P2 / P3。<b>本接口的职责就是返回这些商品，并已分组为 P1 / P2 / P3</b>（每个商品都带有它所属的分组）；app 只需按该顺序渲染。</div><div class="spec"><div class="ph"><div class="ph-scr"><div class="ph-sb"><span>9:41</span><span class="dots">● ● ▮</span></div><div class="ph-bar"><div class="ph-ttl">奖励</div><div class="ph-coin"><i></i>800</div></div><div class="ph-body"><div class="ph-sh"><b>🔥 就差一点——解锁这些</b><span>4天后结束</span></div><div class="ph-fgrid"><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−15%</span>IMG</div><div class="ph-nm">Galaxy Buds2 Pro</div><div class="ph-prc"><span class="ph-old">1,059</span><span class="ph-new">900</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 100</div></div><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−12%</span>IMG</div><div class="ph-nm">Apple Watch SE</div><div class="ph-prc"><span class="ph-old">1,080</span><span class="ph-new">950</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 150</div></div><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−18%</span>IMG</div><div class="ph-nm">Apple Watch 10</div><div class="ph-prc"><span class="ph-old">1,220</span><span class="ph-new">1,000</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 200</div></div><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−10%</span>IMG</div><div class="ph-nm">Sony WH-1000XM5</div><div class="ph-prc"><span class="ph-old">1,667</span><span class="ph-new">1,500</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 700</div></div></div><div class="ph-sh"><b>更多奖励</b><span>查看全部 ›</span></div><div class="ph-grid"><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">AirPods Pro 2</div><div class="ph-pts"><i></i>2,280</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Tokopedia 500K</div><div class="ph-pts"><i></i>5,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Nintendo Switch</div><div class="ph-pts"><i></i>30,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">PlayStation 5</div><div class="ph-pts"><i></i>45,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Galaxy Z Fold</div><div class="ph-pts"><i></i>90,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">iPhone 16 Pro</div><div class="ph-pts"><i></i>95,020</div></div></div><div class="ph-grid" style="margin-top:10px"><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Chatime 50K</div><div class="ph-pts"><i></i>1,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Kopi Kenangan</div><div class="ph-pts"><i></i>600</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Alfamart 50K</div><div class="ph-pts"><i></i>500</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Indomaret 50K</div><div class="ph-pts"><i></i>300</div></div></div></div><div class="ph-tab"><div><b><s></s></b><b>首页</b></div><div><s></s>奖励</div><div><s></s>订单</div><div><s></s>我的</div></div></div></div><div class="leadcol"><div class="lead p1"><div class="lx"><b>P1 — 差一点可兑换（4）</b><div>用户仅差一点就能兑换的礼品（定价略高于其 Coin 余额）。以紧迫的"折扣"形式展示——一个折扣标签和一个倒计时——以促使他们赚取所缺的那一点。</div></div></div><div class="lead p2"><div class="lx"><b>P2 — 冲击更高（6）</b><div>更贵的礼品，高于 P1 区间。更大的奖励供其追求。以普通卡片展示。</div></div></div><div class="lead p3"><div class="lx"><b>P3 — 轻松可得（4）</b><div>更便宜的礼品，低于 P1 区间。用户很快可兑换的实惠奖励。以普通卡片展示。</div></div></div></div></div></div></div>
+</section><section class="panel" id="data" role="tabpanel"><div class="mddoc"><h2>首页奖励布局 – 数据模型</h2>
+<p>首页个性化商品目录需要 1 张新表（<code>point_personalized_discount</code>，第 2.1 节）和 <code>point_program</code> 上的 1 个新列（<code>tz_minutes</code>，第 2.2 节）。</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>表</th><th>用途</th><th>一行代表</th></tr></thead><tbody><tr><td>1</td><td><code>point_personalized_discount</code></td><td>个性化首页折扣（由目录 API 写入）</td><td>1 个客户的当前折扣</td></tr><tr><td>—</td><td><code>point_program</code>（+1 列）</td><td>用于倒计时的活动时区</td><td>现有活动配置</td></tr></tbody></table></div>
+<h3 id="d-2-1">2.1 <code>point_personalized_discount</code>：折扣</h3>
+<ul><li>每行 = 1 个客户的个性化折扣：P1 礼品（最多 4 个）、它们的虚假折扣以及共享倒计时。</li><li>仅由目录 API 写入。没有任何后台管理界面会写入此表。</li><li>每个客户 1 行（<code>UNIQUE(client_id)</code>）。刷新会原地覆盖整行（UPSERT）；不保留历史。以最后写入者为准。</li><li>游客不会被存储；其折扣仅在内存中计算用于响应。</li></ul>
+<div class="scroll"><table><thead><tr><th>列</th><th>类型、默认值</th><th>含义</th></tr></thead><tbody><tr><td><code>id</code></td><td>bigint unsigned, PK</td><td>折扣行 ID</td></tr><tr><td><code>client_id</code></td><td>bigint</td><td>折扣所属的客户（<code>crm_customer_base.client_id</code>）。</td></tr><tr><td><code>create_date</code></td><td>datetime</td><td>now（UTC），在创建时和每次刷新时写入。<br><code>discount_expiration</code> 正是根据这个精确值计算的。</td></tr><tr><td><code>coin_balance</code></td><td>bigint</td><td>创建时的可用 Coin 余额（同 <code>/get-point</code>：<code>SUM(point_lot.point_balance)</code> 其中 <code>point_balance</code> &gt; 0 且 <code>point_expiration_time</code> &gt; now）。<br>用于挑选 P1 礼品并确定窗口长度。</td></tr><tr><td><code>product_highlight</code></td><td>json</td><td>P1 礼品：最多 4 个，按 <code>point_price</code> 升序。<br><code>[{productId, points, discountPct, fakeOriginalPrice}]</code>。<br><code>productId</code> = <code>point_featured_gift.id</code>。<br><code>points</code> = 创建时的 <code>point_price</code>（用于检测价格变动 → 移除该卡片）。<br><code>discountPct</code> = <code>10 + (CRC32(productId) MOD 11)</code> — 每个礼品确定性生成（对每个用户、每次刷新都是相同的 %），范围 10–20；CRC32 = 对 id 的十进制字符串做标准 CRC-32（例如 MySQL <code>CRC32()</code>）。<br><code>fakeOriginalPrice</code> = <code>ROUND(points / (1 − discountPct/100))</code>，即划线价。</td></tr><tr><td><code>product_highest</code></td><td>bigint</td><td>最贵的 P1 礼品的 <code>point_featured_gift.id</code>。</td></tr><tr><td><code>product_highest_price</code></td><td>bigint</td><td>创建时 <code>product_highest</code> 的 <code>point_price</code>。驱动 P2 / P3 的选择。</td></tr><tr><td><code>coin_target</code></td><td>bigint</td><td><code>product_highest_price</code> − <code>coin_balance</code>。兑换最贵的 P1 礼品仍需的 Coin。<br>只有当没有任何礼品定价高于 <code>coin_balance</code> 时才 ≤ 0。</td></tr><tr><td><code>average_earn_coins_per_day</code></td><td>decimal(18,4)</td><td><code>create_date</code> 之前 15 天内交易赚取的 Coin，÷ 15（含周末）。<br><code>SUM(point_ledger.point_amount)</code> 其中 <code>type</code> = 1（EARN）、<code>source_type</code> = 1（task）、该手数的 <code>task_log_table</code> = 'point_task_trading_log'，且 <code>create_date</code> − 15 天 ≤ <code>point_ledger.create_date</code> &lt; <code>create_date</code>。仅交易，不含签到。</td></tr><tr><td><code>discount_day</code></td><td>decimal(10,4)</td><td>折扣窗口的长度（天）。由目录 API 计算（公式见 Logic 标签页）：<br>特殊情况（<code>coin_balance</code> = 0，或 avg = 0，或 <code>coin_target</code> ≤ 0）= 2。<br>否则 <code>(coin_target / avg) × 0.6</code>，若窗口覆盖周六/周日则 +2（<code>tz_minutes</code>），上限为 7。</td></tr><tr><td><code>discount_expiration</code></td><td>datetime</td><td><code>create_date</code> + <code>discount_day</code>，向上取整到活动 <code>tz_minutes</code>（2.2）中该日期的 23:59:59，以 UTC 存储。<br>所有 P1 卡片共享的单一倒计时。</td></tr><tr><td><code>exit_coin</code></td><td>bigint</td><td><code>FLOOR(coin_balance × 0.7)</code>。退出条件：下次打开首页时，若 <code>coin_balance</code> &gt; 0 且实时余额 ≤ <code>exit_coin</code>，则刷新折扣。<br><code>coin_balance</code> = 0 → <code>exit_coin</code> = 0 → 此退出条件永不触发。</td></tr><tr><td><code>update_date</code></td><td>datetime, CURRENT_TIMESTAMP ON UPDATE</td><td>最后刷新时间（UTC）。</td></tr></tbody></table></div>
+<details class="ddl"><summary>DDL point_personalized_discount</summary><pre class="sql"><span class="sk">CREATE</span> <span class="sk">TABLE</span> <span class="si">`point_personalized_discount`</span> (
+  <span class="si">`id`</span> <span class="sy">bigint</span> <span class="sk">unsigned</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">AUTO_INCREMENT</span> <span class="sk">COMMENT</span> <span class="ss">'主键ID'</span>,
+  <span class="si">`client_id`</span> <span class="sy">bigint</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'客户ID (crm_customer_base.client_id，有符号与源表对齐)'</span>,
+  <span class="si">`create_date`</span> <span class="sy">datetime</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'discount创建时间：接口写入now(UTC)，与计算discount_expiration同一值'</span>,
+  <span class="si">`coin_balance`</span> <span class="sy">bigint</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'创建时可用Coin余额快照（与/get-point一致）'</span>,
+  <span class="si">`product_highlight`</span> <span class="sy">json</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'P1精选礼品，最多4个，按point_price升序：[{productId, points, discountPct, fakeOriginalPrice}]；points=创建时point_price，用于检测改价后撤卡'</span>,
+  <span class="si">`product_highest`</span> <span class="sy">bigint</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'P1中最贵礼品ID (point_featured_gift.id)'</span>,
+  <span class="si">`product_highest_price`</span> <span class="sy">bigint</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'product_highest 的 point_price'</span>,
+  <span class="si">`coin_target`</span> <span class="sy">bigint</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'product_highest_price - coin_balance'</span>,
+  <span class="si">`average_earn_coins_per_day`</span> <span class="sy">decimal</span>(<span class="sn">18</span>,<span class="sn">4</span>) <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'近15天交易所得Coin/15（含周末）'</span>,
+  <span class="si">`discount_day`</span> <span class="sy">decimal</span>(<span class="sn">10</span>,<span class="sn">4</span>) <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'折扣窗口天数（上限7天）'</span>,
+  <span class="si">`discount_expiration`</span> <span class="sy">datetime</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'create_date+discount_day，按program时区进位到当天23:59:59，存UTC'</span>,
+  <span class="si">`exit_coin`</span> <span class="sy">bigint</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">COMMENT</span> <span class="ss">'floor(coin_balance*0.7)；coin_balance&gt;0且实时余额≤此值时discount刷新'</span>,
+  <span class="si">`update_date`</span> <span class="sy">datetime</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">DEFAULT</span> <span class="sk">CURRENT_TIMESTAMP</span> <span class="sk">ON</span> <span class="sk">UPDATE</span> <span class="sk">CURRENT_TIMESTAMP</span> <span class="sk">COMMENT</span> <span class="ss">'最后更新时间（每次refresh整行UPSERT覆盖）'</span>,
+  <span class="sk">PRIMARY</span> <span class="sk">KEY</span> (<span class="si">`id`</span>),
+  <span class="sk">UNIQUE</span> <span class="sk">KEY</span> <span class="si">`uk_client`</span> (<span class="si">`client_id`</span>)
+) <span class="sk">ENGINE</span>=InnoDB <span class="sk">DEFAULT</span> <span class="sk">CHARSET</span>=utf8mb4 <span class="sk">COLLATE</span>=utf8mb4_0900_ai_ci <span class="sk">COMMENT</span>=<span class="ss">'每客户个性化Home礼品discount（每客户一行，UPSERT原地覆盖）'</span>;</pre></details>
+<h3 id="d-2-2">2.2 <code>point_program</code>：新列 <code>tz_minutes</code></h3>
+<ul><li>现有活动表；本功能仅新增 <code>tz_minutes</code>。其他所有列保持不变。</li><li>用途：按活动自身时区，将 <code>discount_expiration</code> 向上取整到当天结束，并在周末规则中判定周六/周日。</li></ul>
+<div class="scroll"><table><thead><tr><th>列</th><th>类型、默认值</th><th>含义</th></tr></thead><tbody><tr><td><code>tz_minutes</code></td><td>int, 420</td><td>活动时区偏移（分钟）（420 = GMT+7）。<br>由管理员在活动表单上为每个活动设置（一个新字段，不在本规范范围内）。<br>现有行在 ALTER 时取 420。</td></tr></tbody></table></div>
+<details class="ddl"><summary>DDL 变更（ALTER）</summary><pre class="sql"><span class="sk">ALTER</span> <span class="sk">TABLE</span> <span class="si">`point_program`</span>
+  <span class="sk">ADD</span> COLUMN <span class="si">`tz_minutes`</span> <span class="sy">int</span> <span class="sk">NOT</span> <span class="sk">NULL</span> <span class="sk">DEFAULT</span> <span class="sn">420</span>
+  <span class="sk">COMMENT</span> <span class="ss">'活动显示时区(UTC偏移分钟)，如420=GMT+7；用于 discount_expiration 当天进位与周末判断'</span>;</pre></details>
+<h3 id="d-2-3">2.3 索引说明</h3>
+<p>无需新增索引。按客户查找使用 <code>uk_client</code>（<code>client_id</code>）；<code>point_ledger</code> 上的 15 天平均值由现有的 <code>idx_client_date</code>（<code>client_id</code>、<code>create_date</code>）覆盖。</p></div></section><section class="panel" id="canvas" role="tabpanel">
+<div class="cv-view" tabindex="0">
+  <div class="cv-world"><div class="cv-frame cv-card" id="f-s1"><div class="cv-cleft cv-sel"><div class="cv-spill">Story 1</div><div class="cv-ctitle">创建表</div><div class="cv-cname">point_personalized_discount</div><a class="cv-md" href="md/story-01-create-table.md" download>⬇ 导出 .md</a></div><div class="cv-cright cv-sel"><div class="cv-task"><span class="cv-tpill">Task 1</span><ul><li>创建表 <b>“point_personalized_discount”</b> — 每个客户一行，通过 UPSERT 写入（原地覆盖，无历史）。</li><li>从本文档阅读 DDL 和每一列：<a class="ref" href="#d-2-1">标签页 2 → 2.1</a>。</li></ul></div></div></div><div class="cv-frame cv-card" id="f-s2"><div class="cv-cleft cv-sel"><div class="cv-spill">Story 2</div><div class="cv-ctitle">新增列（ALTER）</div><div class="cv-cname">point_program.tz_minutes</div><a class="cv-md" href="md/story-02-add-column-alter.md" download>⬇ 导出 .md</a></div><div class="cv-cright cv-sel"><div class="cv-task"><span class="cv-tpill">Task 1</span><ul><li>向 <code>point_program</code> 添加列 <b>“tz_minutes”</b>（int，默认 420 = GMT+7）— 用于倒计时取整和周六/周日周末规则的活动时区。</li><li>从本文档阅读 ALTER 及其原因：<a class="ref" href="#d-2-2">标签页 2 → 2.2</a>。</li><li>管理员在活动表单上为每个活动设置它（一个新字段，<b>不在本规范范围内</b>）；现有行默认为 420。</li></ul></div></div></div><div class="cv-frame cv-card" id="f-s3"><div class="cv-cleft cv-sel"><div class="cv-spill">Story 3</div><div class="cv-ctitle">索引 — 无需新增</div><div class="cv-cname">point_personalized_discount / point_ledger</div><a class="cv-md" href="md/story-03-index-none-required.md" download>⬇ 导出 .md</a></div><div class="cv-cright cv-sel"><div class="cv-task"><span class="cv-tpill">说明</span><ul><li>无需新增索引：按客户查找使用 <code>uk_client (client_id)</code>；15 天交易平均值使用现有的 <code>idx_client_date (client_id, create_date)</code>。</li><li>详情：<a class="ref" href="#d-2-3">标签页 2 → 2.3</a>。</li></ul></div></div></div><div class="cv-frame cv-card cv-flowcard" id="f-cat" data-edges="[[&quot;0&quot;, &quot;1&quot;], [&quot;1&quot;, &quot;2&quot;], [&quot;2&quot;, &quot;3&quot;], [&quot;3&quot;, &quot;4&quot;], [&quot;4&quot;, &quot;4.1&quot;], [&quot;4&quot;, &quot;4.2&quot;], [&quot;4.2&quot;, &quot;5&quot;], [&quot;5&quot;, &quot;5.1&quot;], [&quot;5&quot;, &quot;5.2&quot;], [&quot;5.2&quot;, &quot;6&quot;], [&quot;5.1&quot;, &quot;7&quot;, &quot;alt&quot;], [&quot;6&quot;, &quot;6.2&quot;], [&quot;6&quot;, &quot;6.3&quot;], [&quot;6&quot;, &quot;6.1&quot;], [&quot;6.1&quot;, &quot;11&quot;, &quot;alt2&quot;], [&quot;6.3&quot;, &quot;7&quot;], [&quot;6.2&quot;, &quot;7&quot;], [&quot;7&quot;, &quot;8&quot;], [&quot;8&quot;, &quot;9&quot;], [&quot;9&quot;, &quot;10&quot;], [&quot;10&quot;, &quot;10.1&quot;], [&quot;10&quot;, &quot;10.2&quot;], [&quot;10.1&quot;, &quot;11&quot;], [&quot;10.2&quot;, &quot;11&quot;], [&quot;11&quot;, &quot;11.1&quot;], [&quot;11&quot;, &quot;11.2&quot;], [&quot;11.2&quot;, &quot;12&quot;], [&quot;11.1&quot;, &quot;7&quot;, &quot;outer&quot;], [&quot;12&quot;, &quot;13&quot;], [&quot;13&quot;, &quot;14&quot;]]"><svg class="cv-edges" aria-hidden="true"></svg><div class="cv-cleft cv-sel"><div class="cv-spill">Story 4</div><div class="cv-ctitle">API</div><div class="cv-cname">POST /app/point/catalog_strategic</div><a class="cv-md" href="md/story-04-build-the-personalized-home.md" download>⬇ 导出 .md</a></div><div class="cv-cright cv-flowpanel"><div class="cv-fhead cv-sel"><span class="cv-tpill big">首页</span><span class="cv-ftitle">客户端 API：<span class="cv-fname">POST /app/point/catalog_strategic</span></span></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step free" data-step="f-cat:0"><div class="cv-bslot"><div class="cv-badge">0</div></div><div class="cv-body cv-sel"><div class="cv-title"><span class="cv-i0">POST /app/point/catalog_strategic — 个性化首页（新接口）</span><br>• 每次打开首页时运行。返回 3 档布局：P1（FOMO：虚假折扣 + 共享倒计时）、P2、P3。<br>• 每个客户的一条'折扣'持久化在 point_personalized_discount 中；游客的折扣仅在内存中计算（不存储）。<br>• 前端负责 lots / tier / 'Earn N more' / 进度 / Redeem 翻转。后端仅返回 point_price + section + P1 FOMO 字段。<div class="ph-stage"><div class="ph-cap">个性化首页在 app 中的样子（数字为示意；该客户的 Coin 余额 = 800）。每个区域右侧的竖线标记 P1 / P2 / P3。<b>本接口的职责就是返回这些商品，并已分组为 P1 / P2 / P3</b>（每个商品都带有它所属的分组）；app 只需按该顺序渲染。</div><div class="spec"><div class="ph"><div class="ph-scr"><div class="ph-sb"><span>9:41</span><span class="dots">● ● ▮</span></div><div class="ph-bar"><div class="ph-ttl">奖励</div><div class="ph-coin"><i></i>800</div></div><div class="ph-body"><div class="ph-sh"><b>🔥 就差一点——解锁这些</b><span>4天后结束</span></div><div class="ph-fgrid"><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−15%</span>IMG</div><div class="ph-nm">Galaxy Buds2 Pro</div><div class="ph-prc"><span class="ph-old">1,059</span><span class="ph-new">900</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 100</div></div><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−12%</span>IMG</div><div class="ph-nm">Apple Watch SE</div><div class="ph-prc"><span class="ph-old">1,080</span><span class="ph-new">950</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 150</div></div><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−18%</span>IMG</div><div class="ph-nm">Apple Watch 10</div><div class="ph-prc"><span class="ph-old">1,220</span><span class="ph-new">1,000</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 200</div></div><div class="ph-fomo"><div class="ph-im"><span class="ph-off">−10%</span>IMG</div><div class="ph-nm">Sony WH-1000XM5</div><div class="ph-prc"><span class="ph-old">1,667</span><span class="ph-new">1,500</span></div><div class="ph-cd">⏳ 4d 04:12</div><div class="ph-earn">还需赚取 700</div></div></div><div class="ph-sh"><b>更多奖励</b><span>查看全部 ›</span></div><div class="ph-grid"><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">AirPods Pro 2</div><div class="ph-pts"><i></i>2,280</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Tokopedia 500K</div><div class="ph-pts"><i></i>5,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Nintendo Switch</div><div class="ph-pts"><i></i>30,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">PlayStation 5</div><div class="ph-pts"><i></i>45,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Galaxy Z Fold</div><div class="ph-pts"><i></i>90,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">iPhone 16 Pro</div><div class="ph-pts"><i></i>95,020</div></div></div><div class="ph-grid" style="margin-top:10px"><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Chatime 50K</div><div class="ph-pts"><i></i>1,000</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Kopi Kenangan</div><div class="ph-pts"><i></i>600</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Alfamart 50K</div><div class="ph-pts"><i></i>500</div></div><div class="ph-card"><div class="ph-im">IMG</div><div class="ph-nm">Indomaret 50K</div><div class="ph-pts"><i></i>300</div></div></div></div><div class="ph-tab"><div><b><s></s></b><b>首页</b></div><div><s></s>奖励</div><div><s></s>订单</div><div><s></s>我的</div></div></div></div><div class="leadcol"><div class="lead p1"><div class="lx"><b>P1 — 差一点可兑换（4）</b><div>用户仅差一点就能兑换的礼品（定价略高于其 Coin 余额）。以紧迫的"折扣"形式展示——一个折扣标签和一个倒计时——以促使他们赚取所缺的那一点。</div></div></div><div class="lead p2"><div class="lx"><b>P2 — 冲击更高（6）</b><div>更贵的礼品，高于 P1 区间。更大的奖励供其追求。以普通卡片展示。</div></div></div><div class="lead p3"><div class="lx"><b>P3 — 轻松可得（4）</b><div>更便宜的礼品，低于 P1 区间。用户很快可兑换的实惠奖励。以普通卡片展示。</div></div></div></div></div></div><div class="cv-ins"><div class="cv-ihead">请求 — POST body</div><div class="cv-irow multi">{ "clientId": 7209001, "timestamp": 1764000000, "clientGroup": "..." } • clientId : the logged-in client; 0 (or omitted) for a guest. • timestamp : current time in seconds. • clientGroup : GUEST ONLY — which catalog a guest sees (the caller sets it). Logged-in: ignored, the client's real group is used.</div></div><div class="cv-legend" style="margin-top:16px;font-size:12px;color:#9aa3ad;line-height:1.9">箭头图例：<span style="color:#22d3ee;font-weight:700">—</span> 步骤顺序 <span style="color:#c084fc;font-weight:700">—</span> 游客路径（5.1 → 7）<span style="color:#f472b6;font-weight:700">—</span> 复用路径（6.1 → 11）<span style="color:#fb923c;font-weight:700">- -</span> 重试 / 循环</div></div></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:1"><div class="cv-bslot"><div class="cv-badge">1</div></div><div class="cv-body cv-sel"><div class="cv-title">解析 <span class="cv-v">{{clientGroup}}</span>：<br>• 已登录（<span class="cv-v">{{clientId}}</span> &gt; 0）→ 从 <span class="cv-tb">crm_customer_base</span> 获取真实的 <code>group_code</code>（忽略请求中的任何 <code class="cv-key">clientGroup</code>）<br>• 游客（<span class="cv-v">{{clientId}}</span> 为 null / ≤ 0）→ <code class="cv-key">clientGroup</code> <b>来自请求</b> — 由调用方决定；后端不会注入默认值<br>• 未解析出分组 → 空 <code>rewards</code></div></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:2"><div class="cv-bslot"><div class="cv-badge">2</div></div><div class="cv-body cv-sel"><div class="cv-title"><span class="cv-q">Query 1</span> → <span class="cv-v">{{liveBalance}}</span> — 客户当前可花费的 Coin 余额。<br>该余额驱动整个布局：略高于它的礼品归为 P1，更贵的归 P2，更便宜的归 P3。</div><pre class="sql"><span class="sc">-- Query 1：实时 Coin 余额，逻辑与 /get-point 相同。= 创建时的 coin_balance 快照</span>
+<span class="sk">SELECT</span> <span class="sf">COALESCE</span>(<span class="sf">SUM</span>(point_balance), <span class="sn">0</span>) <span class="sk">AS</span> live_balance
+<span class="sk">FROM</span> point_lot
+<span class="sk">WHERE</span> client_id = <span class="sv">{{clientId}}</span>
+  <span class="sk">AND</span> point_balance &gt; <span class="sn">0</span>
+  <span class="sk">AND</span> point_expiration_time &gt; <span class="sv">{{now}}</span>                 <span class="sc">-- 在请求时（UTC）未过期</span></pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:3"><div class="cv-bslot"><div class="cv-badge">3</div></div><div class="cv-body cv-sel"><div class="cv-title"><span class="cv-q">Query 2</span> → <span class="cv-v">{{avg}}</span> — 用户通过交易赚取 Coin 的速度（每天）。<br>用于估算他们多久能够兑换一个 P1 礼品，从而决定 P1 倒计时的长度。（仅交易；÷ 15 中含周末。）</div><pre class="sql"><span class="sc">-- Query 2：最近 15 天交易赚取的 Coin / 15 = average_earn_coins_per_day</span>
+<span class="sk">SELECT</span> <span class="sf">COALESCE</span>(<span class="sf">SUM</span>(g.point_amount), <span class="sn">0</span>) / <span class="sn">15</span> <span class="sk">AS</span> avg_per_day
+<span class="sk">FROM</span> point_ledger <span class="sk">AS</span> g
+  <span class="sk">INNER</span> <span class="sk">JOIN</span> point_lot <span class="sk">AS</span> l <span class="sk">ON</span> l.id = g.lot_id
+<span class="sk">WHERE</span> g.client_id = <span class="sv">{{clientId}}</span>
+  <span class="sk">AND</span> g.type = <span class="sn">1</span>                                       <span class="sc">-- 1 = EARN</span>
+  <span class="sk">AND</span> g.source_type = <span class="sn">1</span>                                <span class="sc">-- 1 = task</span>
+  <span class="sk">AND</span> l.task_log_table = <span class="ss">'point_task_trading_log'</span>      <span class="sc">-- 仅交易，不含签到</span>
+  <span class="sk">AND</span> g.create_date &gt;= <span class="sv">{{now}}</span> - <span class="sk">INTERVAL</span> <span class="sn">15</span> <span class="sk">DAY</span>       <span class="sc">-- 滚动 15 天，含下界</span>
+  <span class="sk">AND</span> g.create_date &lt;  <span class="sv">{{now}}</span>                         <span class="sc">-- 不含上界</span></pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:4"><div class="cv-bslot"><div class="cv-badge">4</div></div><div class="cv-body cv-sel"><div class="cv-title"><span class="cv-q">Query 3</span> → <span class="cv-v">{{pool}}</span> — 该用户被允许看到的所有礼品（其分组中处于激活、已上架的礼品）。<br>这是我们从中挑选 P1 / P2 / P3 的候选列表，按从最便宜 → 最贵排序。</div><pre class="sql"><span class="sc">-- Query 3：客户所属分组的可在首页展示的奖品池，按价格升序。供每一档使用</span>
+<span class="sk">SELECT</span> c.id, c.point_price, c.gift_name, c.gift_description,
+       c.gift_image_url, c.gift_category, c.badge, c.show_on_dashboard,
+       b.tz_minutes                                    <span class="sc">-- 用于倒计时的活动时区</span>
+<span class="sk">FROM</span> promo_client_group <span class="sk">AS</span> a
+  <span class="sk">INNER</span> <span class="sk">JOIN</span> point_program       <span class="sk">AS</span> b <span class="sk">ON</span> b.id = a.promo_config_id
+  <span class="sk">INNER</span> <span class="sk">JOIN</span> point_featured_gift <span class="sk">AS</span> c <span class="sk">ON</span> c.program_id = b.id
+<span class="sk">WHERE</span> a.promo_table = <span class="ss">'point_program'</span>                  <span class="sc">-- 硬编码此值</span>
+  <span class="sk">AND</span> a.enabled = <span class="sn">1</span>                                    <span class="sc">-- 客户-分组行处于激活状态</span>
+  <span class="sk">AND</span> b.enabled = <span class="sn">1</span>                                    <span class="sc">-- 活动处于激活状态</span>
+  <span class="sk">AND</span> c.enabled = <span class="sn">1</span> <span class="sk">AND</span> c.show_on_dashboard = <span class="sn">1</span>
+  <span class="sk">AND</span> (c.display_from <span class="sk">IS</span> <span class="sk">NULL</span> <span class="sk">OR</span> c.display_from &lt;= <span class="sv">{{now}}</span>)
+  <span class="sk">AND</span> (c.display_to   <span class="sk">IS</span> <span class="sk">NULL</span> <span class="sk">OR</span> c.display_to   &gt;  <span class="sv">{{now}}</span>)   <span class="sc">-- now 在 [display_from, display_to) 区间内</span>
+  <span class="sk">AND</span> a.client_group = <span class="sv">{{clientGroup}}</span>
+<span class="sk">ORDER</span> <span class="sk">BY</span> c.point_price <span class="sk">ASC</span></pre></div></div></div></div><div class="cv-row fork"><div class="cv-note cv-sel"></div><div class="cv-lane half"><div class="cv-step end" data-step="f-cat:4.1"><div class="cv-bslot"><div class="cv-badge">4.1</div></div><div class="cv-body cv-sel"><div class="cv-title">IF <span class="cv-v">{{pool}}</span> 为空<br>→ 返回 <code>rewards: []</code>（不是错误）。无折扣</div></div></div></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:4.2"><div class="cv-bslot"><div class="cv-badge">4.2</div></div><div class="cv-body cv-sel"><div class="cv-title">IF <span class="cv-v">{{pool}}</span> 有 ≥ 1 个礼品<br>→ 继续</div></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:5"><div class="cv-bslot"><div class="cv-badge">5</div></div><div class="cv-body cv-sel"><div class="cv-title">游客还是已登录？</div></div></div></div></div><div class="cv-row fork"><div class="cv-note cv-sel"></div><div class="cv-lane half" style="width:560px"><div class="cv-step " data-step="f-cat:5.1"><div class="cv-bslot"><div class="cv-badge">5.1</div></div><div class="cv-body cv-sel"><div class="cv-title">IF 游客（<span class="cv-v">{{clientId}}</span> 为 null / ≤ 0）<br>→ 在内存中构建折扣，不写入表 → CREATE（步骤 7）</div></div></div></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:5.2"><div class="cv-bslot"><div class="cv-badge">5.2</div></div><div class="cv-body cv-sel"><div class="cv-title">IF 已登录 → 检查已有的折扣（步骤 6）</div></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:6"><div class="cv-bslot"><div class="cv-badge">6</div></div><div class="cv-body cv-sel"><div class="cv-title">目标：检查该 <code>client_id</code> 是否已有一个<b>可复用</b>的折扣。<br><span class="cv-q">Query 4</span> 返回客户的折扣行（如有）和 2 个标志（<code>expired</code>、<code>balance_dropped</code>）；这 3 个分支对它们进行判断。</div><pre class="sql"><span class="sc">-- Query 4：客户的折扣行（如有）+ 代码据以分支的两个标志。</span>
+<span class="sc">-- 每个客户一行（UNIQUE(client_id)）；它可能是逻辑上已失效的折扣。expired / balance_dropped = 0 或 1。</span>
+<span class="sk">SELECT</span>
+   d.id,
+   d.product_highlight,
+   d.product_highest_price,
+   d.discount_expiration,                                                         <span class="sc">-- 原始值：复用路径会在响应中返回它</span>
+   (d.discount_expiration &lt;= <span class="sv">{{now}}</span>)                        <span class="sk">AS</span> expired,          <span class="sc">-- 倒计时已结束</span>
+   (d.coin_balance &gt; <span class="sn">0</span> <span class="sk">AND</span> <span class="sv">{{liveBalance}}</span> &lt;= d.exit_coin)   <span class="sk">AS</span> balance_dropped   <span class="sc">-- 实时余额较快照下降 &gt;= 30%</span>
+<span class="sk">FROM</span> point_personalized_discount <span class="sk">AS</span> d
+<span class="sk">WHERE</span> d.client_id = <span class="sv">{{clientId}}</span>
+<span class="sk">LIMIT</span> <span class="sn">1</span></pre></div></div></div></div><div class="cv-row fork"><div class="cv-note cv-sel"></div><div class="cv-lane half" style="width:560px"><div class="cv-step " data-step="f-cat:6.1"><div class="cv-bslot"><div class="cv-badge">6.1</div></div><div class="cv-body cv-sel"><div class="cv-title">IF <span class="cv-q">Query 4</span> 返回一行且 <code>expired</code> = 0 AND <code>balance_dropped</code> = 0（仍有效）<br>→ <b>REUSE</b> → 展示各档（步骤 11）</div></div></div></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:6.2"><div class="cv-bslot"><div class="cv-badge">6.2</div></div><div class="cv-body cv-sel"><div class="cv-title">IF <span class="cv-q">Query 4</span> 返回 0 行（首次访问的客户）<br>→ <b>CREATE</b>（步骤 7）</div></div></div></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:6.3"><div class="cv-bslot"><div class="cv-badge">6.3</div></div><div class="cv-body cv-sel"><div class="cv-title">IF <span class="cv-q">Query 4</span> 返回一行且 <code>expired</code> = 1 OR <code>balance_dropped</code> = 1（已失效）<br>→ <b>CREATE</b>（步骤 7）— 步骤 10 的 UPSERT 会覆盖这同一行</div></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:7"><div class="cv-bslot"><div class="cv-badge">7</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>查找 <code>p1_gift</code> — 显示在目录顶部的 P1 礼品列表。</b></div><pre class="sql lb">(1) Identify who the user is (run top to bottom, in order):
+     <span class="sm">user_type</span> = NEWCOMER      <span class="sk">WHEN</span>  guest <span class="sk">OR</span> <span class="sv">{{liveBalance}}</span> = <span class="sn">0</span> <span class="sk">OR</span> <span class="sv">{{avg}}</span> = <span class="sn">0</span>
+                 = HIGH_ROLLER    <span class="sk">ELSE</span> <span class="sk">WHEN</span>  no gift priced above <span class="sv">{{liveBalance}}</span>
+                 = STRIVER        <span class="sk">ELSE</span>
+<span class="sc">     -- NEWCOMER：游客 / 无余额 / 无赚取速率 -&gt; 尚无法个性化，展示便宜的入门礼品</span>
+<span class="sc">     -- HIGH_ROLLER：余额已能覆盖所有礼品 -&gt; 展示最高价礼品（前端将其翻转为 Redeem）</span>
+<span class="sc">     -- STRIVER：有余额 + 有赚取，礼品仍高于其余额 -&gt; 真正的"就差一点"情形</span>
+
+(2) Find p1_gift:
+     <span class="sm">p1_gift</span> =
+       IF user_type = STRIVER      <span class="sk">THEN</span>  <span class="sk">SELECT</span> * <span class="sk">FROM</span> pool <span class="sk">WHERE</span> point_price &gt; <span class="sv">{{liveBalance}}</span> <span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">ASC</span>  <span class="sk">LIMIT</span> <span class="sn">4</span>
+       IF user_type = NEWCOMER     <span class="sk">THEN</span>  <span class="sk">SELECT</span> * <span class="sk">FROM</span> pool                                     <span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">ASC</span>  <span class="sk">LIMIT</span> <span class="sn">4</span>
+       IF user_type = HIGH_ROLLER  <span class="sk">THEN</span>  <span class="sk">SELECT</span> * <span class="sk">FROM</span> pool                                     <span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">DESC</span> <span class="sk">LIMIT</span> <span class="sn">4</span>
+<span class="sc">     -- HIGH_ROLLER 以 DESC 取前 4 个，然后重新按升序排序。</span>
+<span class="sc">     -- 匹配少于 4 个 -&gt; p1_gift 保存实际存在的（1-3 个）。始终按 point_price 升序存储 p1_gift。</span></pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:8"><div class="cv-bslot"><div class="cv-badge">8</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>根据 <code>p1_gift</code> 中的条目，为这些条目计算附加明细。</b></div><pre class="sql lb">To make this easier, take an example from step 7:
+    user_type   = STRIVER
+    liveBalance = 800
+    p1_gift     = the 4 gifts listed below
+Example gift list:
+<span class="sc">-- id | gift | point_price</span>
+<span class="sc">--   ---+------------------+------------</span>
+<span class="sc">-- 32 | Galaxy Buds2 Pro | 900</span>
+<span class="sc">-- 33 | Apple Watch SE | 950</span>
+<span class="sc">-- 34 | Apple Watch 10 | 1000</span>
+<span class="sc">-- 36 | Sony WH-1000XM5 | 1500</span>
+
+At this step we compute the values below.
+
+(a) Compute the values for each gift.
+The values are:
+    a1- <span class="sm">points</span>            = point_price
+    a2- <span class="sm">discountPct</span>       = <span class="sn">10</span> + (<span class="sf">CRC32</span>(id) MOD <span class="sn">11</span>)
+<span class="sc">-- 由 gift_id 确定性生成（对其十进制字符串做 CRC32）：某个礼品对每个用户、每次刷新的 % 都相同；范围 10..20</span>
+    a3- <span class="sm">fakeOriginalPrice</span> = <span class="sf">ROUND</span>(points / (<span class="sn">1</span> - discountPct/<span class="sn">100</span>))
+
+How they come out for the example above:
+<span class="sc">-- id | points | discountPct | fakeOriginalPrice</span>
+<span class="sc">--   ---+--------+-------------+--------------------------</span>
+<span class="sc">-- 32 | 900 | 10 | ROUND( 900 / 0.90) = 1000</span>
+<span class="sc">-- 33 | 950 | 15 | ROUND( 950 / 0.85) = 1118</span>
+<span class="sc">-- 34 | 1000 | 10 | ROUND(1000 / 0.90) = 1111</span>
+<span class="sc">-- 36 | 1500 | 15 | ROUND(1500 / 0.85) = 1765</span>
+
+(b) Compute the values for the most expensive gift.
+The values are:
+    b1- <span class="sm">product_highest</span>       = id of the most expensive gift
+    b2- <span class="sm">product_highest_price</span> = its point_price
+    b3- <span class="sm">coin_target</span>           = product_highest_price - liveBalance
+
+From the example above, the product is:
+<span class="sc">-- id = 36, gift = Sony WH-1000XM5, point_price = 1500</span>
+Computed for this product:
+<span class="sc">-- product_highest = 36</span>
+<span class="sc">-- product_highest_price = 1500</span>
+<span class="sc">-- coin_target = 1500 - 800 = 700</span></pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:9"><div class="cv-bslot"><div class="cv-badge">9</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>根据 <code>coin_target</code>，计算倒计时和提前退出阈值。</b></div><pre class="sql lb">Continuing the example:
+    coin_target = 700               (step 8)
+    avg         = 100               (step 2)
+    liveBalance = 800
+    now         = 2027-01-04 10:00  (UTC, a Monday)
+    tz_minutes  = 420               (GMT+7)
+    user_type   = STRIVER
+
+At this step we compute the values below.
+
+(a) Compute how many days the countdown runs.
+The value is:
+    a1- <span class="sm">discount_day</span>:
+        IF user_type != STRIVER        <span class="sc">-- NEWCOMER 或 HIGH_ROLLER：没有真正的倒计时</span>
+            -&gt; <span class="sk">THEN</span>  discount_day = <span class="sn">2</span>
+        IF user_type = STRIVER          <span class="sc">-- 只有 STRIVER 才运行该公式（coin_target &gt; 0，avg &gt; 0）</span>
+            -&gt; <span class="sk">THEN</span>  discount_day_temp = (coin_target / avg) * <span class="sn">0.6</span>
+               IF [now .. now + discount_day_temp] covers a Saturday <span class="sk">or</span> Sunday (tz_minutes)
+                   -&gt; <span class="sk">THEN</span>  discount_day = discount_day_temp + <span class="sn">2</span>
+                   -&gt; <span class="sk">ELSE</span>  discount_day = discount_day_temp
+               IF discount_day &gt; <span class="sn">7</span>
+                   -&gt; <span class="sk">THEN</span>  discount_day = <span class="sn">7</span>
+
+From the example above:
+<span class="sc">-- user_type = STRIVER -&gt; discount_day_temp = (700 / 100) * 0.6 = 4.2</span>
+<span class="sc">-- 周一 01-04 .. 周五 01-08，窗口内无周六/周日 -&gt; discount_day = 4.2</span>
+<span class="sc">-- 4.2 不 &gt; 7 -&gt; 不封顶</span>
+<span class="sc">-- discount_day = 4.2</span>
+
+(b) Compute the deadline shown on every P1 card.
+The value is:
+    b1- <span class="sm">discount_expiration</span> = round (now + discount_day) up to <span class="sn">23</span>:<span class="sn">59</span>:<span class="sn">59</span> (tz_minutes), stored <span class="sk">as</span> UTC
+
+From the example above:
+<span class="sc">-- now + 4.2 days = 2027-01-08 14:48 (UTC) = 2027-01-08 21:48 (GMT+7)</span>
+<span class="sc">-- 向上取整到当天结束 = 2027-01-08 23:59:59 (GMT+7) = 2027-01-08 16:59:59 (UTC)</span>
+<span class="sc">-- discount_expiration = 2027-01-08T16:59:59Z</span>
+
+(c) Compute the balance floor that exits the discount early.
+The value is:
+    c1- <span class="sm">exit_coin</span> = <span class="sf">floor</span>(liveBalance * <span class="sn">0.7</span>)
+
+From the example above:
+<span class="sc">-- floor(800 * 0.7) = 560</span>
+<span class="sc">-- 如果实时余额之后降到 &lt;= 560，折扣会提前刷新（步骤 6 balance_dropped）</span></pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:10"><div class="cv-bslot"><div class="cv-badge">10</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>保存新折扣？</b>（只有已登录客户才写入表；游客的折扣仅保留在内存中）</div></div></div></div></div><div class="cv-row fork"><div class="cv-note cv-sel"></div><div class="cv-lane half" style="width:1500px"><div class="cv-step  hasbody" data-step="f-cat:10.1"><div class="cv-bslot"><div class="cv-badge">10.1</div></div><div class="cv-body cv-sel"><div class="cv-title">已登录 → <b>保存它：</b> UPSERT 到 <span class="cv-tb">point_personalized_discount</span>（<code>INSERT ... ON DUPLICATE KEY UPDATE</code>，以 <code>client_id</code> 为键）：对首次访问的客户执行插入，否则原地覆盖该行。</div><div class="cv-warn"><div class="cv-wtitle">重要，在编写此步骤前请注意</div><div>表 <code>point_personalized_discount</code> 有 UNIQUE KEY <code>uk_client (client_id)</code> — 每个客户一行。写入是 UPSERT：<code>INSERT ... ON DUPLICATE KEY UPDATE</code>（对首次访问的客户执行插入，否则原地覆盖该行）。</div><div>ON DUPLICATE KEY UPDATE 的 set 会覆盖每一列<b>除了 <code>id</code>（主键）和 <code>client_id</code>（匹配键）</b> — 并且它<b>必须包含 <code>create_date</code> = 新的 now</b>。如果 create_date 保留旧值，倒计时会从错误的时间开始。<code>update_date</code> 会自动更新。</div><div>并发：同一客户的两个目录调用发生竞争 → UPSERT 吸收这次冲突（以最后写入者为准）。没有重复键错误、没有回滚、没有重新读取；最终只保留一行。</div></div><div class="cv-ins"><div class="cv-ihead">写入该行 — UPSERT（新则插入，否则原地覆盖）<br>(point_personalized_discount，以 client_id 为键 — 仅限已登录；游客在内存中，不写入)</div><div class="cv-irow"><span class="cv-icol">1- id</span> = <span class="cv-ilab">首次插入时自动生成；更新时不变</span></div><div class="cv-irow"><span class="cv-icol">2- client_id</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{clientId}}</span><span class="cv-cmt"> -- 仅插入 — 匹配键，不在 UPDATE set 中</span></div><div class="cv-irow"><span class="cv-icol">3- create_date</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{now}}</span><span class="cv-cmt"> -- UTC；每次刷新时重写；与计算 discount_expiration 所用的值相同</span></div><div class="cv-irow"><span class="cv-icol">4- coin_balance</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{liveBalance}}</span><span class="cv-cmt"> -- 本次创建/刷新时的快照</span></div><div class="cv-irow"><span class="cv-icol">5- product_highlight</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{highlightJson}}</span><span class="cv-cmt"> -- [{productId, points, discountPct, fakeOriginalPrice}]，按 point_price 升序</span></div><div class="cv-irow"><span class="cv-icol">6- product_highest</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{productHighest}}</span><span class="cv-cmt"> -- 所选中最贵礼品的 id</span></div><div class="cv-irow"><span class="cv-icol">7- product_highest_price</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{productHighestPrice}}</span></div><div class="cv-irow"><span class="cv-icol">8- coin_target</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{coinTarget}}</span><span class="cv-cmt"> -- product_highest_price - coin_balance</span></div><div class="cv-irow"><span class="cv-icol">9- average_earn_coins_per_day</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{avg}}</span><span class="cv-cmt"> -- 15 天交易平均值</span></div><div class="cv-irow"><span class="cv-icol">10- discount_day</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{discountDay}}</span><span class="cv-cmt"> -- 上限为 7</span></div><div class="cv-irow"><span class="cv-icol">11- discount_expiration</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{discountExpirationUtc}}</span><span class="cv-cmt"> -- 按活动 tz_minutes 的当天结束时刻，以 UTC 存储</span></div><div class="cv-irow"><span class="cv-icol">12- exit_coin</span> = <span class="cv-ilab">设为：</span> <span class="cv-v">{{exitCoin}}</span><span class="cv-cmt"> -- floor(coin_balance * 0.7)</span></div></div></div></div></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:10.2"><div class="cv-bslot"><div class="cv-badge">10.2</div></div><div class="cv-body cv-sel"><div class="cv-title">游客 → <b>无需保存</b> — 折扣仅为本次响应保留在内存中</div></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:11"><div class="cv-bslot"><div class="cv-badge">11</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>获取最终要展示的 P1 礼品。</b></div><pre class="sql lb">(1) Get p1_gifts — the stored P1 list, by client type:
+    <span class="sm">p1_gifts</span> =
+        IF logged-<span class="sk">in</span>  -&gt; <span class="sk">THEN</span> the stored  product_highlight  column (written at step <span class="sn">10</span>)
+        IF guest      -&gt; <span class="sk">THEN</span> the <span class="sk">in</span>-memory list built at step <span class="sn">8</span>
+    each item in p1_gifts = {productId, points, discountPct, fakeOriginalPrice}
+
+Example 1 — logged-in: p1_gifts = the product_highlight column (stored at step 10, values from step 8):
+<span class="sc">-- product_highlight = [</span>
+<span class="sc">-- {productId: 32, points: 900, discountPct: 10, fakeOriginalPrice: 1000},</span>
+<span class="sc">-- {productId: 33, points: 950, discountPct: 15, fakeOriginalPrice: 1118},</span>
+<span class="sc">-- {productId: 34, points: 1000, discountPct: 10, fakeOriginalPrice: 1111},</span>
+<span class="sc">-- {productId: 36, points: 1500, discountPct: 15, fakeOriginalPrice: 1765} ]</span>
+
+Example 2 — guest: p1_gifts = the in-memory list (built at step 8, never stored):
+<span class="sc">-- [ {productId: 31, points: 600, discountPct: 18, fakeOriginalPrice: 732},</span>
+<span class="sc">-- {productId: 32, points: 900, discountPct: 10, fakeOriginalPrice: 1000},</span>
+<span class="sc">-- {productId: 33, points: 950, discountPct: 15, fakeOriginalPrice: 1118},</span>
+<span class="sc">-- {productId: 34, points: 1000, discountPct: 10, fakeOriginalPrice: 1111} ]</span>
+
+(2) Treat p1_gifts and the step-4 pool as two temp tables and JOIN them. A card survives only if
+    its gift is still in the pool AND the price is unchanged -&gt; the final P1:
+    <span class="sm">P1</span> =
+      <span class="sk">SELECT</span> g.*
+      <span class="sk">FROM</span> p1_gifts <span class="sk">AS</span> g
+        <span class="sk">JOIN</span> pool <span class="sk">AS</span> p <span class="sk">ON</span> p.id = g.productId     <span class="sc">-- 礼品仍在步骤 4 的奖品池中；不匹配 -&gt; 排除</span>
+      <span class="sk">WHERE</span> p.point_price = g.points             <span class="sc">-- 自创建以来价格未变</span>
+      <span class="sk">ORDER</span> <span class="sk">BY</span> g.points <span class="sk">ASC</span>
+
+Example — keep a row only if it exists in BOTH tables and the price matches:
+<span class="sc">-- 奖品池（步骤 4） p1_gifts 结果</span>
+<span class="sc">--   -------------   -----------------   --------</span>
+<span class="sc">-- 32 (900) 32 (points 900) 保留</span>
+<span class="sc">-- 33 (950) 33 (points 950) 保留</span>
+<span class="sc">-- (不在奖品池中) 34 (points 1000) 排除</span>
+<span class="sc">-- 36 (1500) 36 (points 1500) 保留</span>
+<span class="sc">--</span>
+<span class="sc">-- =&gt; final P1 = [ 32, 33, 36 ]</span></pre></div></div></div></div><div class="cv-row fork"><div class="cv-note cv-sel"></div><div class="cv-lane half" style="width:1500px"><div class="cv-step " data-step="f-cat:11.1"><div class="cv-bslot"><div class="cv-badge">11.1</div></div><div class="cv-body cv-sel"><div class="cv-title">IF P1 为空<br>→ 返回步骤 7 重建折扣（重新执行 7→10；步骤 10 照常持久化）。</div></div></div></div><div class="cv-lane"><div class="cv-step " data-step="f-cat:11.2"><div class="cv-bslot"><div class="cv-badge">11.2</div></div><div class="cv-body cv-sel"><div class="cv-title">IF P1 有 ≥ 1 个礼品<br>→ 继续（步骤 12）</div></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:12"><div class="cv-bslot"><div class="cv-badge">12</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>构建 P2 — 供追求的更贵礼品。</b></div><pre class="sql"><span class="sc">-- :p1_ids = 已存储的 product_highlight ids（最多 4 个精选礼品），而非步骤 11 幸存下来的那些。</span>
+<span class="sc">-- 使整个 P2/P3 的划分基于同一快照（与 productHighestPrice 基准相同）。</span>
+<span class="sc">-- 步骤 12：P2 = 最多 6 个处于或高于目标的礼品：最近的 3 个 + 最远的 3 个。</span>
+<span class="sc">-- 处于/高于目标的最近 3 个：（用 &gt;= 以免定价恰好等于目标的礼品在 P2 与 P3 之间丢失）</span>
+<span class="sk">SELECT</span> * <span class="sk">FROM</span> pool
+<span class="sk">WHERE</span> point_price &gt;= <span class="sv">{{productHighestPrice}}</span> <span class="sk">AND</span> id <span class="sk">NOT</span> <span class="sk">IN</span> (<span class="sp">:p1_ids</span>)
+<span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">ASC</span>  <span class="sk">LIMIT</span> <span class="sn">3</span>;
+
+<span class="sc">-- 高于目标的最远 3 个（排除刚取的 3 个）：</span>
+<span class="sk">SELECT</span> * <span class="sk">FROM</span> pool
+<span class="sk">WHERE</span> point_price &gt;= <span class="sv">{{productHighestPrice}}</span> <span class="sk">AND</span> id <span class="sk">NOT</span> <span class="sk">IN</span> (<span class="sp">:p1_ids</span>, <span class="sp">:p2_near_ids</span>)
+<span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">DESC</span> <span class="sk">LIMIT</span> <span class="sn">3</span>;
+
+<span class="sc">-- 将两者合并、去重；不足 6 个 -&gt; 取实际存在的。:p2_ids = 两个集合的并集。</span></pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step  hasbody" data-step="f-cat:13"><div class="cv-bslot"><div class="cv-badge">13</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>构建 P3 — 更便宜、很快可兑换的礼品。</b></div><pre class="sql"><span class="sc">-- 步骤 13：P3 = 最多 4 个更便宜的礼品，即低于目标且最接近的。:p2_ids = P2 的全部（近 + 远）。</span>
+<span class="sk">SELECT</span> * <span class="sk">FROM</span> pool
+<span class="sk">WHERE</span> point_price &lt; <span class="sv">{{productHighestPrice}}</span> <span class="sk">AND</span> id <span class="sk">NOT</span> <span class="sk">IN</span> (<span class="sp">:p1_ids</span>, <span class="sp">:p2_ids</span>)
+<span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">DESC</span> <span class="sk">LIMIT</span> <span class="sn">4</span>;                  <span class="sc">-- 先取低于目标且最接近的</span>
+
+<span class="sc">-- 兜底（目标以下没有礼品）：改取高于目标且最接近的，最多 4 个：</span>
+<span class="sk">SELECT</span> * <span class="sk">FROM</span> pool
+<span class="sk">WHERE</span> point_price &gt; <span class="sv">{{productHighestPrice}}</span> <span class="sk">AND</span> id <span class="sk">NOT</span> <span class="sk">IN</span> (<span class="sp">:p1_ids</span>, <span class="sp">:p2_ids</span>)
+<span class="sk">ORDER</span> <span class="sk">BY</span> point_price <span class="sk">ASC</span> <span class="sk">LIMIT</span> <span class="sn">4</span>;</pre></div></div></div></div><div class="cv-row"><div class="cv-note cv-sel"></div><div class="cv-lane"><div class="cv-step end hasbody" data-step="f-cat:14"><div class="cv-bslot"><div class="cv-badge">14</div></div><div class="cv-body cv-sel"><div class="cv-title"><b>按 P1 → P2 → P3 分组返回礼品。</b><br>按该顺序构建 <code class="cv-key">rewards[]</code>；每个条目带有 <code class="cv-key">section</code>（<code>p1/p2/p3</code>）；P1 条目额外增加 <code class="cv-key">discountPct</code>、<code class="cv-key">originalPoints</code>、<code class="cv-key">discountExpiration</code>。</div><div class="cv-ins"><div class="cv-ihead">响应 — 结构仍为 { rewards: [...] }；P1 条目增加 FOMO 字段</div><div class="cv-irow multi">{ "success": true, "code": 200, "message": "", "result": { "rewards": [ { "id": 32, "name": "...", "points": 900, "image": "https://.../..png", "category": "...", "badge": "hot", "showOnHome": true, "section": "p1", "discountPct": 10, "originalPoints": 1000, "discountExpiration": "2027-01-08T16:59:59Z" }, { "id": 35, "...": "...", "section": "p2" }, { "id": 31, "...": "...", "section": "p3" } ] } } • points = real TADA price (point_price). originalPoints = stored fakeOriginalPrice. • discountPct / originalPoints / discountExpiration: P1 only; discountExpiration identical on all P1 (one countdown). • image = gift_image_url (full URL; reuse today's /catalog item DTO AppCatalogItemDto — no imageFileCode). Backend does NOT send coins_short / lots / progress (FE owns them).</div></div></div></div></div></div></div></div></div>
+  <div class="cv-ai"><button type="button" class="cv-aibtn">✦ AI Support Document</button><div class="cv-aipanel"><div class="cv-aitop"><a class="cv-aiall" href="md/home-catalog-brief-md.zip" download>⬇ Download all (.zip)</a><button type="button" class="cv-aiguidebtn">Developer Guide</button></div><div class="cv-ainote">Downloads work on the published page (GitHub Pages / local server), not inside this preview.</div><div class="cv-aiguide" hidden>
+<p class="cv-aih">Developer Guide: building a Story with an AI assistant</p>
+<p><b>1. What to download</b></p>
+<ul>
+  <li><b>Always:</b> <code>00-overview.md</code> (context, Story order, how to read this brief, key rules) and <code>01-data.md</code> (tables &amp; DDL).</li>
+  <li><b>Plus:</b> the file of the ONE Story you are building now (e.g. <code>story-04-build-the-personalized-home.md</code>). Or take everything with “Download all”.</li>
+  <li>Files are generated from this page. When the page changes (date in each file header), download again.</li>
+</ul>
+<p><b>2. What to give the AI</b></p>
+<ul>
+  <li>The 3 files above: overview + data + one Story. One Story per AI session keeps the context small and precise.</li>
+  <li>The existing code the Story names (the current <code>/app/point/catalog</code> and <code>/app/point/getPoint</code> services, the gift / program mappers), so the AI follows the project's patterns.</li>
+  <li>Do NOT give configuration files (<code>.yml</code>, <code>.properties</code>, <code>.env</code>): they contain real passwords.</li>
+  <li>Tell the AI: “Copy every SQL exactly as written. Follow the step text (goal / IF branches) and the UPSERT box column by column.”</li>
+  <li>Some boxes are labelled <em>Pseudo-logic</em> (e.g. <code>SELECT * FROM pool …</code>, <code>IF user_type = …</code>, <code>CRC32(...)</code>): implement them in code — do NOT run them as SQL or create a <code>pool</code> table.</li>
+  <li>Stories 1–3 are table work (CREATE / ALTER / INDEX): the DDL is in <code>01-data.md</code> §2.1 / §2.2 / §2.3.</li>
+</ul>
+<p><b>3. Suggested flow</b></p>
+<ol>
+  <li>Build the Stories in order: 1 → 2 → 3 → 4.</li>
+  <li>For Story 4: ask the AI first to list the steps, branches and SQL it will implement; check that list against the Story file; then let it write the code.</li>
+  <li>Review the code step by step against the Story file: every IF branch, every UPSERT column, the P1/P2/P3 selection.</li>
+  <li>Unclear point in the brief: ask Nemo; do not let the AI guess.</li>
+  <li>Deploy to UAT and tell Nemo: the QA test data and acceptance are prepared on our side.</li>
+</ol>
+</div><div class="cv-ailist"><a class="cv-airow" href="md/00-overview.md" download><span class="cv-ain">⬇ 00-overview.md</span><span class="cv-aid">Context, Story order, how to read the brief, key rules</span></a><a class="cv-airow" href="md/01-data.md" download><span class="cv-ain">⬇ 01-data.md</span><span class="cv-aid">Tables &amp;amp; DDL: the new table, the new column, read-only tables</span></a><a class="cv-airow" href="md/story-01-create-table.md" download><span class="cv-ain">⬇ story-01-create-table.md</span><span class="cv-aid">Story 1: Create Table · point_personalized_discount</span></a><a class="cv-airow" href="md/story-02-add-column-alter.md" download><span class="cv-ain">⬇ story-02-add-column-alter.md</span><span class="cv-aid">Story 2: Add Column (ALTER) · point_program.tz_minutes</span></a><a class="cv-airow" href="md/story-03-index-none-required.md" download><span class="cv-ain">⬇ story-03-index-none-required.md</span><span class="cv-aid">Story 3: Index — none required · point_personalized_discount / point_ledger</span></a><a class="cv-airow" href="md/story-04-build-the-personalized-home.md" download><span class="cv-ain">⬇ story-04-build-the-personalized-home.md</span><span class="cv-aid">Story 4: Build the personalized Home · POST /app/point/catalog_strategic</span></a></div></div></div>
+  <div class="cv-nav"><button type="button" class="cv-navbtn">☰ Stories</button><div class="cv-navlist"><button type="button" data-frame="f-s1">Story 1：创建表 · point_personalized_discount</button><button type="button" data-frame="f-s2">Story 2：新增列（ALTER） · point_program.tz_minutes</button><button type="button" data-frame="f-s3">Story 3：索引 — 无需新增 · point_personalized_discount / point_ledger</button><button type="button" data-frame="f-cat">Story 4：构建个性化首页 · POST /app/point/catalog_strategic</button></div></div>
+  <div class="cv-zoom">
+    <button type="button" data-z="out" title="缩小">−</button>
+    <button type="button" data-z="100" class="cv-pct" title="缩放到 100%">100%</button>
+    <button type="button" data-z="in" title="放大">+</button>
+    <button type="button" data-z="fit" title="适应所有画板">适应</button>
+  </div>
+  <div class="cv-help">拖动空白处移动 · 滚动平移（Shift = 横向）· Ctrl + 滚动或双指捏合缩放 · 按住空格 + 任意拖动</div>
+</div>
+</section>
+</div>
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tabs button');
+  function activate(id, writeHash) {
+    btns.forEach(function (b) {
+      var on = b.dataset.tab === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = document.getElementById(b.dataset.tab);
+      if (p) p.classList.toggle('on', on);
+    });
+    if (writeHash) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+  }
+  function go(hash) {                     // hash = a tab id, or an anchor inside a tab (e.g. #d-2-1)
+    var id = (hash || '').replace(/^#/, '');
+    if (!id) return false;
+    var el = document.getElementById(id);
+    if (!el) return false;
+    if (el.classList.contains('panel')) { activate(id, false); window.scrollTo(0, 0); return true; }
+    var panel = el.closest('.panel');
+    if (!panel) return false;
+    activate(panel.id, false);            // switch to the tab that holds the anchor...
+    el.scrollIntoView();                  // ...then jump to it
+    return true;
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { activate(b.dataset.tab, true); }); });
+  window.addEventListener('hashchange', function () { go(location.hash); });
+  go(location.hash);                       // deep-link on load (tab or anchor)
+})();
+
+(function () {
+  var S = { x: 40, y: 40, s: 1 }, view = null, world = null, drag = null, space = false;
+  function apply() {
+    world.style.transform = 'translate(' + S.x + 'px,' + S.y + 'px) scale(' + S.s + ')';
+    var p = view.querySelector('.cv-pct'); if (p) p.textContent = Math.round(S.s * 100) + '%';
+  }
+  function zoomAt(f, cx, cy) {
+    var s2 = Math.min(3, Math.max(0.15, S.s * f));
+    S.x = cx - (cx - S.x) * (s2 / S.s); S.y = cy - (cy - S.y) * (s2 / S.s); S.s = s2; apply();
+  }
+  function fitHeight() {
+    if (!view) return;
+    var top = view.getBoundingClientRect().top + window.scrollY;
+    view.style.height = Math.max(320, window.innerHeight - top) + 'px';
+  }
+  // mũi tên: tính theo vị trí ô số (toạ độ trong frame, chưa nhân scale)
+  function edges(frame) {
+    var svg = frame.querySelector('.cv-edges'), list = JSON.parse(frame.dataset.edges || '[]');
+    if (!svg) return;
+    var fr = frame.getBoundingClientRect(), k = S.s;
+    svg.setAttribute('width', frame.offsetWidth); svg.setAttribute('height', frame.offsetHeight);
+    function box(id) {
+      var b = frame.querySelector('[data-step="' + frame.id + ':' + id + '"] .cv-badge');
+      if (!b) return null;
+      var r = b.getBoundingClientRect();
+      return { cx: (r.left + r.width / 2 - fr.left) / k, top: (r.top - fr.top) / k, bot: (r.bottom - fr.top) / k };
+    }
+    var R = 14, back = '', nLeft = 0, segs = {}, heads = {};   // segs/heads: color -> path
+    // group DEFAULT forward edges by target so several arrows into one step fan apart (alt edges go to the left margin)
+    var byTarget = {};
+    list.forEach(function (ed) {
+      if (ed[2] === 'alt' || ed[2] === 'alt2') return;
+      var a = box(ed[0]), b = box(ed[1]); if (!a || !b || b.top < a.bot) return;
+      (byTarget[ed[1]] = byTarget[ed[1]] || []).push(ed);
+    });
+    list.forEach(function (ed) {
+      var a = box(ed[0]), b = box(ed[1]); if (!a || !b) return;
+      var srcStep = frame.querySelector('[data-step="' + frame.id + ':' + ed[0] + '"]');
+      var x1 = a.cx, y1 = a.bot, x2 = b.cx, y2 = b.top - 3;
+      if (b.top < a.bot) {   // loop back up: dashed on the left margin
+        var bx = Math.min(a.cx, b.cx) - 100 - 42 * (nLeft++), ya = a.top + 20, yb = b.top + 20;
+        var bcol = ed[2] === 'outer' ? '#fb923c' : '#4ade80';
+        back += '<path d="M' + (a.cx - 24) + ' ' + ya + 'H' + bx + 'V' + yb + 'H' + (b.cx - 26) + '" fill="none" stroke="' + bcol + '" stroke-width="2.5" stroke-dasharray="7 6"/>' +
+                '<path d="M' + (b.cx - 35) + ' ' + (yb - 7) + 'L' + (b.cx - 26) + ' ' + yb + 'L' + (b.cx - 35) + ' ' + (yb + 7) + '" fill="none" stroke="' + bcol + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+        return;
+      }
+      if (ed[2] === 'alt' || ed[2] === 'alt2') {   // forward skip: run down the LEFT margin, enter target from its left
+        var lcol = ed[2] === 'alt' ? '#c084fc' : '#f472b6';
+        var mx = Math.min(a.cx, b.cx) - 100 - 42 * (nLeft++), yB = b.bot - 13, bx2 = b.cx - 22;
+        segs[lcol] = (segs[lcol] || '') + 'M' + a.cx + ' ' + y1 + 'V' + (y1 + 14) + 'H' + mx + 'V' + yB + 'H' + bx2;
+        heads[lcol] = (heads[lcol] || '') + 'M' + (bx2 - 9) + ' ' + (yB - 7) + 'L' + bx2 + ' ' + yB + 'L' + (bx2 - 9) + ' ' + (yB + 7);
+        return;
+      }
+      // default forward: lane routing (arrows into the same step merge at its top-center)
+      var col = '#22d3ee', dseg;
+      if (Math.abs(x1 - x2) < 1) { dseg = 'M' + x1 + ' ' + y1 + 'V' + y2; }
+      else {
+        var srcBot = srcStep ? (srcStep.getBoundingClientRect().bottom - fr.top) / k : y1;
+        var ym = x2 > x1 ? (Math.max(y1, srcBot) + y2) / 2 : y2 - 48, dir = x2 > x1 ? 1 : -1;
+        dseg = 'M' + x1 + ' ' + y1 + 'V' + (ym - R) + 'Q' + x1 + ' ' + ym + ' ' + (x1 + dir * R) + ' ' + ym +
+               'H' + (x2 - dir * R) + 'Q' + x2 + ' ' + ym + ' ' + x2 + ' ' + (ym + R) + 'V' + y2;
+      }
+      segs[col] = (segs[col] || '') + dseg;
+      var hy = b.top - 4;
+      heads[col] = (heads[col] || '') + 'M' + (x2 - 8) + ' ' + (hy - 9) + 'L' + x2 + ' ' + hy + 'L' + (x2 + 8) + ' ' + (hy - 9);
+    });
+    var out = '';
+    Object.keys(segs).forEach(function (c) { out += '<path d="' + segs[c] + '" fill="none" stroke="' + c + '" stroke-width="3"/>'; });
+    Object.keys(heads).forEach(function (c) { out += '<path d="' + heads[c] + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; });
+    svg.innerHTML = out + back;
+  }
+  function fitAll() {
+    var vw = view.clientWidth, vh = view.clientHeight, w = world.scrollWidth, h = world.scrollHeight;
+    S.s = Math.min(1, Math.max(0.15, Math.min((vw - 80) / w, (vh - 80) / h)));
+    S.x = 40; S.y = 40; apply();
+  }
+  function goFrame(id) {
+    var f = document.getElementById(id); if (!f) return;
+    S.s = Math.min(1, (view.clientWidth - 80) / f.offsetWidth); S.x = 40 - f.offsetLeft * S.s; S.y = 40 - f.offsetTop * S.s; apply();
+  }
+  function init() {
+    var v = document.querySelector('#canvas.on .cv-view');
+    if (!v || v.dataset.ready) return;
+    v.dataset.ready = '1'; view = v; world = v.querySelector('.cv-world');
+    fitHeight();
+    S.s = Math.min(1, Math.max(0.15, (view.clientWidth - 80) / world.scrollWidth)); apply();
+    var draw = function () { view.querySelectorAll('.cv-frame[data-edges], .cv-scope').forEach(edges); };
+    draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    view.addEventListener('wheel', function (ev) {
+      if (ev.target.closest('.cv-ai')) return;                      // danh sách / hướng dẫn tự cuộn
+      ev.preventDefault();
+      var r = view.getBoundingClientRect();
+      if (ev.ctrlKey || ev.metaKey) { zoomAt(Math.exp(-Math.max(-40, Math.min(40, ev.deltaY)) * 0.006), ev.clientX - r.left, ev.clientY - r.top); return; }
+      var dx = ev.deltaX, dy = ev.deltaY;
+      if (ev.shiftKey && !dx) { dx = dy; dy = 0; }
+      S.x -= dx; S.y -= dy; apply();
+    }, { passive: false });
+    view.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0 || ev.target.closest('.cv-nav, .cv-zoom, .cv-help, .cv-ai')) return;
+      if (!space && ev.target.closest('.cv-sel')) return;          // trên chữ: để bôi đen / copy
+      drag = { x: ev.clientX, y: ev.clientY, sx: S.x, sy: S.y };
+      view.classList.add('panning'); view.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    view.addEventListener('pointermove', function (ev) {
+      if (!drag) return;
+      S.x = drag.sx + ev.clientX - drag.x; S.y = drag.sy + ev.clientY - drag.y; apply();
+    });
+    function end() { drag = null; view.classList.remove('panning'); }
+    view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+    view.addEventListener('click', function (ev) {
+      var z = ev.target.closest('[data-z]'), fb = ev.target.closest('[data-frame]');
+      var cx = view.clientWidth / 2, cy = view.clientHeight / 2;
+      if (z) {
+        if (z.dataset.z === 'in') zoomAt(1.25, cx, cy);
+        else if (z.dataset.z === 'out') zoomAt(0.8, cx, cy);
+        else if (z.dataset.z === '100') zoomAt(1 / S.s, cx, cy);
+        else fitAll();
+      }
+      if (fb) { goFrame(fb.dataset.frame); fb.closest('.cv-nav').classList.remove('open'); }
+      if (ev.target.closest('.cv-navbtn')) view.querySelector('.cv-nav').classList.toggle('open');
+      var ai = view.querySelector('.cv-ai');
+      if (ev.target.closest('.cv-aibtn')) ai.classList.toggle('open');
+      if (ev.target.closest('.cv-aiguidebtn')) { var g = ai.querySelector('.cv-aiguide'); g.hidden = !g.hidden; ai.classList.toggle('guide', !g.hidden); }
+    });
+  }
+  window.addEventListener('keydown', function (ev) {
+    if (ev.code === 'Space' && view && document.querySelector('#canvas.on') && !/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) {
+      space = true; view.classList.add('space'); ev.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', function (ev) { if (ev.code === 'Space') { space = false; if (view) view.classList.remove('space'); } });
+  window.addEventListener('resize', fitHeight);
+  window.addEventListener('scroll', fitHeight, { passive: true });
+  document.addEventListener('click', function () { requestAnimationFrame(init); });
+  window.addEventListener('load', function () { setTimeout(init, 0); });
+  var langSel = document.getElementById('lang');   // đổi ngôn ngữ = dựng lại DOM: khởi tạo lại canvas
+  if (langSel) langSel.addEventListener('change', function () { requestAnimationFrame(init); });
+})();
+
+(function () {
+  var pop = null, pinned = false, hideT = null, curBtn = null;
+  function ensure() {
+    if (pop) return pop;
+    pop = document.createElement('div'); pop.className = 'tl-pop'; pop.hidden = true;
+    pop.innerHTML = '<div class="tl-pophead"><span class="tl-poptitle"></span>' +
+                    '<button type="button" class="tl-popx" aria-label="Close">×</button></div><div class="tl-popbody"></div>';
+    document.body.appendChild(pop);
+    pop.addEventListener('mouseenter', function () { clearTimeout(hideT); });
+    pop.addEventListener('mouseleave', function () { if (!pinned) hideT = setTimeout(hide, 150); });
+    pop.querySelector('.tl-popx').addEventListener('click', function () { pinned = false; hide(); });
+    return pop;
+  }
+  function place(btn) {
+    var r = btn.getBoundingClientRect(), w = Math.min(1000, window.innerWidth - 32);
+    pop.style.width = w + 'px';
+    var x = r.right + 12; if (x + w > window.innerWidth - 16) x = Math.max(16, r.left - 12 - w);
+    var h = pop.offsetHeight, y = Math.min(r.top - 40, window.innerHeight - h - 16);
+    pop.style.left = x + 'px'; pop.style.top = Math.max(16, y) + 'px';
+  }
+  function show(btn) {
+    var tpl = document.querySelector('.tl-tpl[data-tl="' + btn.dataset.tl + '"]'); if (!tpl) return;
+    var p = ensure();
+    p.querySelector('.tl-popbody').innerHTML = tpl.innerHTML;
+    p.querySelector('.tl-poptitle').textContent = tpl.dataset.title;
+    p.classList.toggle('pinned', pinned); p.hidden = false;
+    if (curBtn) curBtn.classList.remove('on'); curBtn = btn; btn.classList.add('on');
+    place(btn);
+  }
+  function hide() { if (pop) pop.hidden = true; if (curBtn) curBtn.classList.remove('on'); curBtn = null; }
+  document.addEventListener('mouseover', function (ev) {
+    var b = ev.target.closest('.cv-qbtn'); if (!b || pinned) return;
+    clearTimeout(hideT); show(b);
+  });
+  document.addEventListener('mouseout', function (ev) {
+    var b = ev.target.closest('.cv-qbtn'); if (!b || pinned) return;
+    if (ev.relatedTarget && pop && pop.contains(ev.relatedTarget)) return;
+    hideT = setTimeout(hide, 150);
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.cv-qbtn'); if (!b) return;
+    pinned = true; clearTimeout(hideT); show(b);
+  });
+  window.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && pop && !pop.hidden) { pinned = false; hide(); } });
+})();
+</script>
+</body>
+</html>

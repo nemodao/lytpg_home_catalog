@@ -230,16 +230,17 @@ At this step we compute the values below.
 (a) Compute the values for each gift.
 The values are:
     a1- points            = point_price
-    a2- discountPct       = RAND_INT(10, 20)
+    a2- discountPct       = 10 + (CRC32(id) MOD 11)
+--       deterministic from gift_id (CRC32 of its decimal string): same % for a gift for every user and every refresh; range 10..20
     a3- fakeOriginalPrice = ROUND(points / (1 - discountPct/100))
 
 How they come out for the example above:
 --   id | points | discountPct | fakeOriginalPrice
 --   ---+--------+-------------+--------------------------
---   32 |    900 |          15 | ROUND( 900 / 0.85) = 1059
---   33 |    950 |          12 | ROUND( 950 / 0.88) = 1080
---   34 |   1000 |          18 | ROUND(1000 / 0.82) = 1220
---   36 |   1500 |          10 | ROUND(1500 / 0.90) = 1667
+--   32 |    900 |          10 | ROUND( 900 / 0.90) = 1000
+--   33 |    950 |          15 | ROUND( 950 / 0.85) = 1118
+--   34 |   1000 |          10 | ROUND(1000 / 0.90) = 1111
+--   36 |   1500 |          15 | ROUND(1500 / 0.85) = 1765
 
 (b) Compute the values for the most expensive gift.
 The values are:
@@ -368,16 +369,16 @@ Next → step 11
 
 Example 1 — logged-in: p1_gifts = the product_highlight column (stored at step 10, values from step 8):
 --   product_highlight = [
---     {productId: 32, points: 900,  discountPct: 15, fakeOriginalPrice: 1059},
---     {productId: 33, points: 950,  discountPct: 12, fakeOriginalPrice: 1080},
---     {productId: 34, points: 1000, discountPct: 18, fakeOriginalPrice: 1220},
---     {productId: 36, points: 1500, discountPct: 10, fakeOriginalPrice: 1667} ]
+--     {productId: 32, points: 900,  discountPct: 10, fakeOriginalPrice: 1000},
+--     {productId: 33, points: 950,  discountPct: 15, fakeOriginalPrice: 1118},
+--     {productId: 34, points: 1000, discountPct: 10, fakeOriginalPrice: 1111},
+--     {productId: 36, points: 1500, discountPct: 15, fakeOriginalPrice: 1765} ]
 
 Example 2 — guest: p1_gifts = the in-memory list (built at step 8, never stored):
---   [ {productId: 31, points: 600, discountPct: 11, fakeOriginalPrice: 674},
---     {productId: 32, points: 900, discountPct: 15, fakeOriginalPrice: 1059},
---     {productId: 33, points: 950, discountPct: 12, fakeOriginalPrice: 1080},
---     {productId: 34, points: 1000, discountPct: 18, fakeOriginalPrice: 1220} ]
+--   [ {productId: 31, points: 600, discountPct: 18, fakeOriginalPrice: 732},
+--     {productId: 32, points: 900, discountPct: 10, fakeOriginalPrice: 1000},
+--     {productId: 33, points: 950, discountPct: 15, fakeOriginalPrice: 1118},
+--     {productId: 34, points: 1000, discountPct: 10, fakeOriginalPrice: 1111} ]
 
 (2) Treat p1_gifts and the step-4 pool as two temp tables and JOIN them. A card survives only if
     its gift is still in the pool AND the price is unchanged -> the final P1:
@@ -472,7 +473,7 @@ Build `rewards[]` in that order; each item carries `section` (`p1/p2/p3`); P1 it
   "result": { "rewards": [
     { "id": 32, "name": "...", "points": 900, "image": "https://.../..png",
       "category": "...", "badge": "hot", "showOnHome": true, "section": "p1",
-      "discountPct": 15, "originalPoints": 1059, "discountExpiration": "2027-01-08T16:59:59Z" },
+      "discountPct": 10, "originalPoints": 1000, "discountExpiration": "2027-01-08T16:59:59Z" },
     { "id": 35, "...": "...", "section": "p2" },
     { "id": 31, "...": "...", "section": "p3" }
   ] }
